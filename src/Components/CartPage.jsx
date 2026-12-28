@@ -1669,7 +1669,7 @@ console.log("FULL CART DATA:", cart);
               >
                 <PlusCircle className={`w-5 h-5 ${theme.primaryText}`} />
                 <span className={`font-bold ${theme.primaryText}`}>
-                  Add New Address
+                  Edit  Address
                 </span>
               </button>
 
