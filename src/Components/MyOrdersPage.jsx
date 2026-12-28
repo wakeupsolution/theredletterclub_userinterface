@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { SEASON_CONFIG, getSeason } from "../SEASON_CONFIG.jsx";
-import { getUserOrdersAPI,reorderAPI } from "../api/orderAPI";
+import { getUserOrdersAPI, reorderAPI } from "../api/orderAPI";
 
 const MyOrdersPage = () => {
   const navigate = useNavigate();
@@ -34,7 +34,15 @@ const MyOrdersPage = () => {
     orders.map((o) => ({
       id: o.order_no,
       date: o.created_at,
-      status: o.order_status === "Process" ? "On the way" : o.order_status,
+      status:
+        o.order_status === "Process"
+          ? "On the way"
+          : o.order_status === "delivered"
+          ? "Shipped"
+          : o.order_status,
+
+      originalStatus: o.order_status,
+
       statusColor:
         o.order_status === "Delivered"
           ? "text-green-600"
@@ -55,7 +63,7 @@ const MyOrdersPage = () => {
           : Truck,
       total: o.total_amount,
       items: [],
-       itemCount: (o.item_count),
+      itemCount: o.item_count,
       type,
       order_id: o.order_id,
     }));
@@ -86,23 +94,17 @@ const MyOrdersPage = () => {
         console.log("Orders API Response:", res.data);
 
         if (res.data.status === 1) {
-          const activeOrders = mapOrdersToUI(
-            res.data.data.processed,
-            "active"
-          );
+          const activeOrders = mapOrdersToUI(res.data.data.processed, "active");
 
           const pastOrders = mapOrdersToUI(
             [...res.data.data.delivered, ...res.data.data.cancelled],
-            "past"
+            "past",
           );
 
           setOrders([...activeOrders, ...pastOrders]);
         }
       } catch (err) {
-        console.error(
-          "Order fetch error:",
-          err.response?.data || err.message
-        );
+        console.error("Order fetch error:", err.response?.data || err.message);
       } finally {
         setLoading(false);
       }
@@ -122,7 +124,7 @@ const MyOrdersPage = () => {
   const displayedOrders = orders.filter(
     (o) =>
       o.type === activeTab &&
-      (statusFilter === "All" || o.status === statusFilter)
+      (statusFilter === "All" || o.status === statusFilter),
   );
 
   // ------------------------------
@@ -140,7 +142,6 @@ const MyOrdersPage = () => {
               </button>
               <h1 className="font-bold text-lg">My Orders</h1>
             </div>
-           
           </div>
 
           {/* TABS */}
@@ -155,7 +156,7 @@ const MyOrdersPage = () => {
                     : "text-slate-400 border-transparent"
                 }`}
               >
-                {tab} Orders
+                  {tab === "past" ? "Shipped Orders" : "Active Orders"}
               </button>
             ))}
           </div>
@@ -220,103 +221,108 @@ const MyOrdersPage = () => {
         {!loading && displayedOrders.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {displayedOrders.map((order) => (
-             <div
-  key={order.order_id}
-  className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all"
->
-  {/* TOP */}
-  <div className="p-5 flex justify-between items-start">
-    <div className="flex items-start gap-4">
-      <div
-        className={`p-3 rounded-xl ${order.bg} flex items-center justify-center`}
-      >
-        <order.icon className={`w-5 h-5 ${order.statusColor}`} />
-      </div>
+              <div
+                key={order.order_id}
+                className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all"
+              >
+                {/* TOP */}
+                <div className="p-5 flex justify-between items-start">
+                  <div className="flex items-start gap-4">
+                    <div
+                      className={`p-3 rounded-xl ${order.bg} flex items-center justify-center`}
+                    >
+                      <order.icon className={`w-5 h-5 ${order.statusColor}`} />
+                    </div>
 
-      <div>
-        <p className={`font-semibold text-base ${order.statusColor}`}>
-          {order.status}
-        </p>
+                    <div>
+                      <p
+                        className={`font-semibold text-base ${order.statusColor}`}
+                      >
+                        {order.status}
+                      </p>
 
-        <div className="flex items-center gap-1 text-xs text-slate-400 mt-1">
-          <Clock className="w-3.5 h-3.5" />
-          <span>{order.date}</span>
-        </div>
+                      <div className="flex items-center gap-1 text-xs text-slate-400 mt-1">
+                        <Clock className="w-3.5 h-3.5" />
+                       {new Date(order.date).toLocaleDateString("en-GB")}
+                      </div>
 
-        <p className="text-xs text-slate-500 mt-2">
-          {order.itemCount} items
-        </p>
-      </div>
-    </div>
+                      <p className="text-xs text-slate-500 mt-2">
+                        {order.itemCount} items
+                      </p>
+                      {order.originalStatus === "delivered" && (
+                        <p className="text-xs text-purple-600 mt-2 font-medium">
+                          Your order has been shipped. Check your whatsapp
+                           number for tracking details.
+                        </p>
+                      )}
+                    </div>
+                  </div>
 
-    <div className="text-right">
-      <p className="text-xs text-slate-400 font-semibold">ORDER NO </p>
-      <p className="font-bold text-slate-800">
-        #{order.id.replace(/\D/g, "")}
-      </p>
-    </div>
-  </div>
+                  <div className="text-right">
+                    <p className="text-xs text-slate-400 font-semibold">
+                      ORDER NO{" "}
+                    </p>
+                    <p className="font-bold text-slate-800">
+                      #{order.id.replace(/\D/g, "")}
+                    </p>
+                  </div>
+                </div>
 
-  {/* DIVIDER */}
-  <div className="border-t border-slate-100" />
+                {/* DIVIDER */}
+                <div className="border-t border-slate-100" />
 
-  {/* BOTTOM */}
-  <div className="p-5 flex items-center justify-between">
-    <div>
-      <p className="text-xs text-slate-400">Total Amount</p>
-      <p className="text-xl font-bold text-slate-900">
-        ₹{order.total}
-      </p>
-    </div>
+                {/* BOTTOM */}
+                <div className="p-5 flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-slate-400">Total Amount</p>
+                    <p className="text-xl font-bold text-slate-900">
+                      ₹{order.total}
+                    </p>
+                  </div>
 
-    <div className="flex gap-3">
-      
-      {order.type === "active" ? (
-         
-        <button
-          onClick={() =>
-             
-           navigate(`/track-order/${order.order_id}`)
-
-          }
-          className={`px-5 py-2.5 rounded-xl text-sm font-semibold text-white ${theme.primary} hover:brightness-110 transition`}
-        >
-          Track Order
-        </button>
-      ) : (
-    <button
-  disabled={loading}
-  onClick={async () => {
-    setLoading(true);
-    await reorderAPI(order.id);
-    navigate("/cart");
-  }}
-  className="
+                  <div className="flex gap-3">
+                    {order.type === "active" ? (
+                      <button
+                        onClick={() =>
+                          navigate(`/track-order/${order.order_id}`)
+                        }
+                        className={`px-5 py-2.5 rounded-xl text-sm font-semibold text-white ${theme.primary} hover:brightness-110 transition`}
+                      >
+                        Track Order
+                      </button>
+                    ) : (
+                      <button
+                        disabled={loading}
+                        onClick={async () => {
+                          setLoading(true);
+                          await reorderAPI(order.id);
+                          navigate("/cart");
+                        }}
+                        className="
     flex items-center justify-center gap-2 flex-1
     py-2.5 px-4 rounded-lg
     bg-indigo-600 text-white
     hover:bg-indigo-700
     disabled:opacity-60 disabled:cursor-not-allowed
   "
->
-  <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
-  {loading ? "Reordering..." : "Reorder"}
-</button>
-      )}
+                      >
+                        <RefreshCw
+                          size={16}
+                          className={loading ? "animate-spin" : ""}
+                        />
+                        {loading ? "Reordering..." : "Reorder"}
+                      </button>
+                    )}
 
-      <button
-        onClick={() =>
-         navigate(`/order/${order.order_id}`)
-
-        }
-        className="px-4 py-2.5 rounded-xl border text-sm font-semibold flex items-center gap-1 hover:bg-slate-50"
-      >
-        Details <ChevronRight className="w-4 h-4" />
-      </button>
-    </div>
-  </div>
-</div>
-
+                    <button
+                      onClick={() => navigate(`/order/${order.order_id}`)}
+                      className="px-4 py-2.5 rounded-xl border text-sm font-semibold flex items-center gap-1 hover:bg-slate-50"
+                    >
+                      Details <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         )}
