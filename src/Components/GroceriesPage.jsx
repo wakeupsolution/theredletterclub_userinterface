@@ -301,7 +301,7 @@ function GroceriesPage() {
           className="w-6 h-6 cursor-pointer"
           onClick={() => navigate(-1)}
         />
-        <p className="flex-1 text-xl font-bold text-center pr-2">Groceries</p>
+        <p className="flex-1 text-xl font-bold text-center pr-2">Categories</p>
         {/* <Search className="w-6 h-6" /> */}
       </div>
 

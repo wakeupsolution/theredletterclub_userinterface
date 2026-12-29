@@ -413,25 +413,57 @@ const cartpage = () => {
   // -------------------------------
   // UPDATE QTY
   // -------------------------------
-  const updateQty = async (cart_id, qty) => {
-    if (itemLoadingId === cart_id) return;
+ const updateQty = async (cart_id, qty) => {
+  if (itemLoadingId !== null) return;
 
-    try {
-      setItemLoadingId(cart_id);
+  try {
+    setItemLoadingId(cart_id);
 
-      if (qty <= 0) {
-        await removeCartItemAPI(cart_id);
-      } else {
-        await updateCartQtyAPI(cart_id, qty);
+    if (qty <= 0) {
+      await removeCartItemAPI(cart_id);
+    } else {
+      // Get latest cart data
+      const response = await getCartAPI();
+      const latestCart = response.data.cart || [];
+
+      const cartItem = latestCart.find(
+        (item) => Number(item.cart_id) === Number(cart_id)
+      );
+
+      if (!cartItem) {
+        toast.error("Product not found");
+        return;
       }
 
-      await Promise.all([loadCart(), loadBill()]);
-    } catch (err) {
-      console.error("Error updating quantity:", err);
-    } finally {
-      setItemLoadingId(null);
+      const currentStock = Number(cartItem.current_stock) || 0;
+      
+      const existingQty = Number(cartItem.quantity) || 0;
+
+      // Check stock only when increasing quantity
+      if (qty > existingQty && qty > currentStock) {
+        toast.error(
+          currentStock <= 0
+            ? "Product is out of stock1"
+            : `Only ${currentStock} items available in stock`
+        );
+        return;
+      }
+
+      await updateCartQtyAPI(cart_id, qty);
     }
-  };
+
+    await Promise.all([loadCart(), loadBill()]);
+
+  } catch (err) {
+    console.error("Error updating quantity:", err);
+
+    toast.error(
+      err.response?.data?.message || "Unable to update quantity"
+    );
+  } finally {
+    setItemLoadingId(null);
+  }
+};
 
   const handleDeleteItem = async (cart_id) => {
     if (itemLoadingId === cart_id) return;

@@ -255,25 +255,27 @@ const RecommendedProductCard = ({
   prod,
   idx,
   theme,
+  qty = 0,
+  loading,
   onAddToCart,
   onRemoveFromCart,
 }) => {
   const curstk = Number(prod?.current_stock) || 0;
   const isOutOfStock = curstk <= 0;
-  const [qty, setQty] = useState(0);
 
   const handleIncrement = () => {
-    if (isOutOfStock) return;
-    setQty((prev) => prev + 1);
+    if (loading || isOutOfStock) return;
+
     onAddToCart(prod.product_id);
   };
 
   const handleDecrement = () => {
-    if (qty > 0) {
-      setQty((prev) => prev - 1);
-      onRemoveFromCart(prod.product_id);
-    }
+    if (loading || qty <= 0) return;
+
+    onRemoveFromCart(prod.product_id);
   };
+
+  // Keep your existing return and UI
 
   return (
     <div
@@ -694,7 +696,7 @@ const Header = ({ theme, setMenuOpen, onOpenNotifications, cartCount }) => {
             <input
               readOnly
               onFocus={() => navigate("/search")}
-              placeholder="Search 'Strawberries'..."
+              placeholder="Search 'Here'..."
               className="w-full bg-white text-sm rounded-2xl py-3 pl-11 pr-4 cursor-pointer focus:outline-none text-gray-700 placeholder-gray-400 shadow-sm border border-gray-100/50"
             />
             <div
@@ -825,20 +827,81 @@ const MainContent = () => {
   }, []);
 
   /* ---------------- CART LOGIC (UNCHANGED) ---------------- */
-  const handleAddToCart = async (product_id) => {
-    if (cartLoadingId === product_id) return;
+ const handleAddToCart = async (product_id) => {
+  if (cartLoadingId !== null) return;
 
-    try {
-      setCartLoadingId(product_id);
+  try {
+    setCartLoadingId(product_id);
 
-      await addToCartAPI(product_id, 1);
-      await refreshCart();
-    } catch (err) {
-      toast.error("Please login to add items");
-    } finally {
-      setCartLoadingId(null);
+    // Get latest stock
+    const response = await API.post("product/superdealsdata", {
+      register_id: STORE_ID,
+    });
+
+    const { deals, veg, fruit, reco } = response.data.data;
+
+    // Update latest product data
+    setDealdata(deals || []);
+    setFruitdata(fruit || []);
+    setVegdata(veg || []);
+    setRecomentdata(reco || []);
+
+    const allProducts = [
+      ...(reco || []),
+      ...(deals || []),
+      ...(veg || []),
+      ...(fruit || []),
+    ];
+
+    const product = allProducts.find(
+      (p) => Number(p.product_id) === Number(product_id)
+    );
+
+    if (!product) {
+      toast.error("Product not available");
+      return;
     }
-  };
+
+    const currentStock = Number(product.current_stock) || 0;
+
+    // Get latest cart quantity
+    const cartResponse = await getCartAPI();
+    const latestCart = cartResponse.data.cart || [];
+
+    setCartItems(latestCart);
+
+    const cartItem = latestCart.find(
+      (c) => Number(c.product_id) === Number(product_id)
+    );
+
+    const existingQty = Number(cartItem?.quantity || 0);
+
+    // Stock validation
+    if (currentStock <= 0) {
+      toast.error("Product is out of stock");
+      return;
+    }
+
+    if (existingQty + 1 > currentStock) {
+      toast.error(`Only ${currentStock} items available in stock`);
+      return;
+    }
+
+    await addToCartAPI(product_id, 1);
+    await refreshCart();
+
+  } catch (err) {
+    if (err.response?.status === 401) {
+      toast.error("Please login to add items");
+    } else {
+      toast.error(
+        err.response?.data?.message || "Unable to add product"
+      );
+    }
+  } finally {
+    setCartLoadingId(null);
+  }
+};
 
   const handleRemoveFromCart = async (product_id) => {
     if (cartLoadingId === product_id) return;
@@ -1323,24 +1386,27 @@ const MainContent = () => {
                     className="h-56 bg-gray-200 rounded-xl animate-pulse"
                   />
                 ))
-              : FEED_PRODUCTS.map((prod, idx) => (
-                  <RecommendedProductCard
-                    key={idx}
-                    prod={prod}
-                    loading={cartLoadingId === prod.product_id}
-                    idx={idx}
-                    theme={theme}
-                    onAddToCart={handleAddToCart}
-                    onRemoveFromCart={handleRemoveFromCart}
-                  />
-                ))}
+            : FEED_PRODUCTS.map((prod, idx) => (
+  <RecommendedProductCard
+    key={prod.product_id}
+    prod={prod}
+    qty={
+      Number(
+        cartItems.find(
+          (c) => Number(c.product_id) === Number(prod.product_id)
+        )?.quantity || 0
+      )
+    }
+    loading={cartLoadingId === prod.product_id}
+    idx={idx}
+    theme={theme}
+    onAddToCart={handleAddToCart}
+    onRemoveFromCart={handleRemoveFromCart}
+  />
+))}
           </div>
 
-          {/* <div className="text-center pb-8 mt-8">
-            <button className="text-gray-400 font-semibold text-sm hover:text-gray-800 transition">
-              Show More Products
-            </button>
-          </div> */}
+          
         </div>
       </main>
       <Footer theme={theme} />
