@@ -469,6 +469,15 @@ export default function CreativeCategoryPage() {
         className={`sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b ${theme.border} flex-shrink-0`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
+          <div
+          className="flex items-center gap-2 cursor-pointer"
+          onClick={() => navigate("/")}
+        >
+         
+          <span className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
+            The Red Letter Club
+          </span>
+        </div>
           <div className="flex items-center gap-3">
             <button
               className="md:hidden p-2 -ml-2 hover:bg-gray-100 rounded-full"
@@ -479,6 +488,7 @@ export default function CreativeCategoryPage() {
           </div>
 
           <div className="flex-1 max-w-xl relative group ml-2">
+            
             <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
               <Search size={18} className="text-gray-400" />
             </div>

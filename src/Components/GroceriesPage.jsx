@@ -314,16 +314,9 @@ function GroceriesPage() {
           className="flex items-center gap-2 cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <div
-            className={`p-2 rounded-xl ${theme.primary} text-white shadow-lg shadow-${theme.primary}/30`}
-          >
-            <Leaf size={20} fill="currentColor" className="opacity-90" />
-          </div>
-          <span
-            className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none"
-          >
-  
-          The Red Letter Club
+         
+          <span className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
+            The Red Letter Club
           </span>
         </div>
 

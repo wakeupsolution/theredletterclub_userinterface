@@ -22,11 +22,9 @@ import {
   ShoppingBag,
 } from "lucide-react";
 
-
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-
 
 // ================= SEASON CONFIG ==================
 const SEASON_CONFIG = {
@@ -82,7 +80,7 @@ export default function LoginForm() {
   const SeasonIcon = theme.icon;
 
   // ===================== STATE =====================
- const [email, setEmail] = useState("");
+  const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -91,63 +89,63 @@ export default function LoginForm() {
   const API_URL = "https://api.theredletterclub.in/auth/login";
 
   // ================= SEND OTP =================
-const handleSendOtp = async () => {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    toast.error("Enter a valid email address");
-    return;
-  }
-
-  try {
-    setLoading(true);
-
-    const res = await axios.post(API_URL, {
-      email,
-      sendOtp: true,
-      register_id: REGISTER_ID,
-    });
-    console.log("OTP Response:", res.data); // Log the response for debugging 
-    if (res.data.status === 1) {
-      setOtpSent(true);
-      toast.success("OTP sent to your email!");
+  const handleSendOtp = async () => {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast.error("Enter a valid email address");
+      return;
     }
-  } catch (err) {
-    toast.error(err.response?.data?.message || "Failed to send OTP");
-  } finally {
-    setLoading(false);
-  }
-};
+
+    try {
+      setLoading(true);
+
+      const res = await axios.post(API_URL, {
+        email,
+        sendOtp: true,
+        register_id: REGISTER_ID,
+      });
+      console.log("OTP Response:", res.data); // Log the response for debugging
+      if (res.data.status === 1) {
+        setOtpSent(true);
+        toast.success("OTP sent to your email!");
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Failed to send OTP");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // ================= VERIFY OTP =================
   const handleVerifyOtp = async () => {
-  if (!otp) return toast.error("Enter OTP");
+    if (!otp) return toast.error("Enter OTP");
 
-  try {
-    setLoading(true);
-   const res = await axios.post(API_URL, {
-  email,
-  otp,
-  register_id: REGISTER_ID,
-});
+    try {
+      setLoading(true);
+      const res = await axios.post(API_URL, {
+        email,
+        otp,
+        register_id: REGISTER_ID,
+      });
 
-    if (res.data.status === 1) {
-      const user = res.data.user;
+      if (res.data.status === 1) {
+        const user = res.data.user;
 
-      if (user.role == "admin") {
-        toast.error("Access denied. Admins only.");
-        return;
+        if (user.role == "admin") {
+          toast.error("Access denied. Admins only.");
+          return;
+        }
+
+        localStorage.setItem("token", res.data.token);
+        localStorage.setItem("user", JSON.stringify(user));
+
+        navigate("/");
       }
-
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(user));
-
-      navigate("/");
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Invalid OTP");
+    } finally {
+      setLoading(false);
     }
-  } catch (err) {
-    toast.error(err.response?.data?.message || "Invalid OTP");
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   // =====================================================
   // ===================== UI ============================
@@ -226,13 +224,12 @@ const handleSendOtp = async () => {
           />
 
           <Typography
-  variant={isDesktop ? "h2" : "h3"}
-  fontWeight={800}
-  sx={{ color: "#6E1423" }}
->
-  The Red Letter <br />
-  Club
-</Typography>
+            variant={isDesktop ? "h2" : "h3"}
+            fontWeight={800}
+            sx={{ color: "#6E1423" }}
+          >
+            The Red Letter Club <br />
+          </Typography>
 
           <Typography sx={{ mt: 1, fontWeight: 600 }}>
             {theme.headline}
@@ -262,16 +259,16 @@ const handleSendOtp = async () => {
           </Box>
 
           {/* PHONE INPUT */}
-{!otpSent && (
-  <TextField
-    fullWidth
-    label="Email Address"
-    type="email"
-    value={email}
-    onChange={(e) => setEmail(e.target.value)}
-    sx={{ mb: 3 }}
-  />
-)}
+          {!otpSent && (
+            <TextField
+              fullWidth
+              label="Email Address"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              sx={{ mb: 3 }}
+            />
+          )}
           {/* OTP INPUT */}
           {otpSent && (
             <TextField

@@ -617,11 +617,9 @@ const Header = ({ theme, setMenuOpen, onOpenNotifications, cartCount }) => {
         <div className="flex items-center justify-between gap-4 py-2">
           {/* Logo Section */}
           <div className="flex items-center gap-2">
-            <div
-              className={`p-2 rounded-xl ${theme.primary} text-white shadow-lg shadow-${theme.primary}/30`}
-            >
-              <FaLeaf className="text-white -rotate-12" size={22} />
-            </div>
+            {/* <div className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
+              <FaLeaf className="text-[#6E1423} -rotate-12" size={22} />
+            </div> */}
             <div className="flex flex-col">
               <h1 className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
                 The Red Letter Club
@@ -825,81 +823,78 @@ const MainContent = () => {
   }, []);
 
   /* ---------------- CART LOGIC (UNCHANGED) ---------------- */
- const handleAddToCart = async (product_id) => {
-  if (cartLoadingId !== null) return;
+  const handleAddToCart = async (product_id) => {
+    if (cartLoadingId !== null) return;
 
-  try {
-    setCartLoadingId(product_id);
+    try {
+      setCartLoadingId(product_id);
 
-    // Get latest stock
-    const response = await API.post("product/superdealsdata", {
-      register_id: STORE_ID,
-    });
+      // Get latest stock
+      const response = await API.post("product/superdealsdata", {
+        register_id: STORE_ID,
+      });
 
-    const { deals, veg, fruit, reco } = response.data.data;
+      const { deals, veg, fruit, reco } = response.data.data;
 
-    // Update latest product data
-    setDealdata(deals || []);
-    setFruitdata(fruit || []);
-    setVegdata(veg || []);
-    setRecomentdata(reco || []);
+      // Update latest product data
+      setDealdata(deals || []);
+      setFruitdata(fruit || []);
+      setVegdata(veg || []);
+      setRecomentdata(reco || []);
 
-    const allProducts = [
-      ...(reco || []),
-      ...(deals || []),
-      ...(veg || []),
-      ...(fruit || []),
-    ];
+      const allProducts = [
+        ...(reco || []),
+        ...(deals || []),
+        ...(veg || []),
+        ...(fruit || []),
+      ];
 
-    const product = allProducts.find(
-      (p) => Number(p.product_id) === Number(product_id)
-    );
-
-    if (!product) {
-      toast.error("Product not available");
-      return;
-    }
-
-    const currentStock = Number(product.current_stock) || 0;
-
-    // Get latest cart quantity
-    const cartResponse = await getCartAPI();
-    const latestCart = cartResponse.data.cart || [];
-
-    setCartItems(latestCart);
-
-    const cartItem = latestCart.find(
-      (c) => Number(c.product_id) === Number(product_id)
-    );
-
-    const existingQty = Number(cartItem?.quantity || 0);
-
-    // Stock validation
-    if (currentStock <= 0) {
-      toast.error("Product is out of stock");
-      return;
-    }
-
-    if (existingQty + 1 > currentStock) {
-      toast.error(`Only ${currentStock} items available in stock`);
-      return;
-    }
-
-    await addToCartAPI(product_id, 1);
-    await refreshCart();
-
-  } catch (err) {
-    if (err.response?.status === 401) {
-      toast.error("Please login to add items");
-    } else {
-      toast.error(
-        err.response?.data?.message || "Unable to add product"
+      const product = allProducts.find(
+        (p) => Number(p.product_id) === Number(product_id),
       );
+
+      if (!product) {
+        toast.error("Product not available");
+        return;
+      }
+
+      const currentStock = Number(product.current_stock) || 0;
+
+      // Get latest cart quantity
+      const cartResponse = await getCartAPI();
+      const latestCart = cartResponse.data.cart || [];
+
+      setCartItems(latestCart);
+
+      const cartItem = latestCart.find(
+        (c) => Number(c.product_id) === Number(product_id),
+      );
+
+      const existingQty = Number(cartItem?.quantity || 0);
+
+      // Stock validation
+      if (currentStock <= 0) {
+        toast.error("Product is out of stock");
+        return;
+      }
+
+      if (existingQty + 1 > currentStock) {
+        toast.error(`Only ${currentStock} items available in stock`);
+        return;
+      }
+
+      await addToCartAPI(product_id, 1);
+      await refreshCart();
+    } catch (err) {
+      if (err.response?.status === 401) {
+        toast.error("Please login to add items");
+      } else {
+        toast.error(err.response?.data?.message || "Unable to add product");
+      }
+    } finally {
+      setCartLoadingId(null);
     }
-  } finally {
-    setCartLoadingId(null);
-  }
-};
+  };
 
   const handleRemoveFromCart = async (product_id) => {
     if (cartLoadingId === product_id) return;
@@ -1384,27 +1379,23 @@ const MainContent = () => {
                     className="h-56 bg-gray-200 rounded-xl animate-pulse"
                   />
                 ))
-            : FEED_PRODUCTS.map((prod, idx) => (
-  <RecommendedProductCard
-    key={prod.product_id}
-    prod={prod}
-    qty={
-      Number(
-        cartItems.find(
-          (c) => Number(c.product_id) === Number(prod.product_id)
-        )?.quantity || 0
-      )
-    }
-    loading={cartLoadingId === prod.product_id}
-    idx={idx}
-    theme={theme}
-    onAddToCart={handleAddToCart}
-    onRemoveFromCart={handleRemoveFromCart}
-  />
-))}
+              : FEED_PRODUCTS.map((prod, idx) => (
+                  <RecommendedProductCard
+                    key={prod.product_id}
+                    prod={prod}
+                    qty={Number(
+                      cartItems.find(
+                        (c) => Number(c.product_id) === Number(prod.product_id),
+                      )?.quantity || 0,
+                    )}
+                    loading={cartLoadingId === prod.product_id}
+                    idx={idx}
+                    theme={theme}
+                    onAddToCart={handleAddToCart}
+                    onRemoveFromCart={handleRemoveFromCart}
+                  />
+                ))}
           </div>
-
-          
         </div>
       </main>
       <Footer theme={theme} />
