@@ -320,9 +320,9 @@ function GroceriesPage() {
             <Leaf size={20} fill="currentColor" className="opacity-90" />
           </div>
           <span
-            className={`text-2xl font-bold ${theme.primaryText} tracking-tight transition-colors`}
+            className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none"
           >
-            {" "}
+  
           The Red Letter Club
           </span>
         </div>

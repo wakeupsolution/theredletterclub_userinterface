@@ -128,7 +128,7 @@ const ProductCardVertical = ({
   loading, // ✅ coming from parent
   onAddToCart,
   onRemoveFromCart,
-  showDiscount=false,
+  showDiscount = false,
 }) => {
   const curstk = Number(product?.current_stock) || 0;
   const isOutOfStock = curstk <= 0;
@@ -378,7 +378,7 @@ const HorizontalScrollRow = ({
   cartLoadingId,
   onAddToCart,
   onRemoveFromCart,
-  showDiscount=false,
+  showDiscount = false,
 }) => (
   <div className="flex gap-4 overflow-x-auto no-scrollbar pb-6 pl-1 scroll-smooth">
     {data.map((item, i) => (
@@ -392,7 +392,7 @@ const HorizontalScrollRow = ({
         loading={cartLoadingId === item.product_id}
         onAddToCart={onAddToCart}
         onRemoveFromCart={onRemoveFromCart}
-         showDiscount={showDiscount}
+        showDiscount={showDiscount}
       />
     ))}
 
@@ -621,10 +621,8 @@ const Header = ({ theme, setMenuOpen, onOpenNotifications, cartCount }) => {
               <FaLeaf className="text-white -rotate-12" size={22} />
             </div>
             <div className="flex flex-col">
-              <h1
-                className={`text-xl md:text-2xl font-black tracking-tighter text-gray-800 leading-none`}
-              >
-                The Red <span className={theme.primaryText}> Letter Club</span>
+              <h1 className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
+                The Red Letter Club
               </h1>
               {/* <span className="text-[9px] font-bold text-gray-400 tracking-widest uppercase hidden md:block">
                 Fresh & Organic
@@ -896,25 +894,25 @@ const MainContent = () => {
   const BANNERS = [
     {
       desktop:
-        "https://res.cloudinary.com/duzladayx/image/upload/v1769334911/banner1_ximafq.png",
+        "https://res.cloudinary.com/duzladayx/image/upload/v1798628016/The_Red_Letter_Club_Postcards_e5wkft.png",
       mobile:
-        "https://res.cloudinary.com/duzladayx/image/upload/v1769337855/banner2_qkweie.png",
-      categoryId: 2,
+        "https://res.cloudinary.com/duzladayx/image/upload/v1798629256/The_Red_Letter_Club_Stamp_Showcase_hy9hb5.png",
+      categoryId: 1,
     },
-    {
-      desktop:
-        "https://res.cloudinary.com/duzladayx/image/upload/v1769335725/banner2_xgdmes.png",
-      mobile:
-        "https://res.cloudinary.com/duzladayx/image/upload/v1769337869/banner3_qz3vej.png",
-      categoryId: 8,
-    },
-    {
-      desktop:
-        "https://res.cloudinary.com/duzladayx/image/upload/v1769334868/banner3_mnbf4k.png",
-      mobile:
-        "https://res.cloudinary.com/duzladayx/image/upload/v1769337247/banner1_nvryqi.png",
-      categoryId: 8,
-    },
+    // {
+    //   desktop:
+    //     "https://res.cloudinary.com/duzladayx/image/upload/v1769335725/banner2_xgdmes.png",
+    //   mobile:
+    //     "https://res.cloudinary.com/duzladayx/image/upload/v1769337869/banner3_qz3vej.png",
+    //   categoryId: 8,
+    // },
+    // {
+    //   desktop:
+    //     "https://res.cloudinary.com/duzladayx/image/upload/v1769334868/banner3_mnbf4k.png",
+    //   mobile:
+    //     "https://res.cloudinary.com/duzladayx/image/upload/v1769337247/banner1_nvryqi.png",
+    //   categoryId: 8,
+    // },
   ];
 
   /* ---------------- SLIDER STATE (FIXED ORDER) ---------------- */
@@ -1195,21 +1193,21 @@ const MainContent = () => {
 
         {/* --- 4. AD BANNER 1 (New) --- */}
         <ParallaxAdBanner theme={theme} />
-{!Loading && SUPER_DEALS_DATA?.length > 0 && (
-  <div className="mb-10">
-    <SectionHeader title="Super Deals 🔥" theme={theme} />
+        {!Loading && SUPER_DEALS_DATA?.length > 0 && (
+          <div className="mb-10">
+            <SectionHeader title="Super Deals 🔥" theme={theme} />
 
-    <HorizontalScrollRow
-      data={SUPER_DEALS_DATA}
-      theme={theme}
-      cartItems={cartItems}
-      cartLoadingId={cartLoadingId}
-      onAddToCart={handleAddToCart}
-      onRemoveFromCart={handleRemoveFromCart}
-      showDiscount={true}
-    />
-  </div>
-)}
+            <HorizontalScrollRow
+              data={SUPER_DEALS_DATA}
+              theme={theme}
+              cartItems={cartItems}
+              cartLoadingId={cartLoadingId}
+              onAddToCart={handleAddToCart}
+              onRemoveFromCart={handleRemoveFromCart}
+              showDiscount={true}
+            />
+          </div>
+        )}
 
         {Loading ? (
           <ProductSkeleton count={5} />

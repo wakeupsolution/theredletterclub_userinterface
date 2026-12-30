@@ -225,10 +225,14 @@ const handleSendOtp = async () => {
             }}
           />
 
-          <Typography variant={isDesktop ? "h2" : "h3"} fontWeight={800}>
-            The Red Letter <br />
-            <span style={{ color: theme.primary }}>Club</span>
-          </Typography>
+          <Typography
+  variant={isDesktop ? "h2" : "h3"}
+  fontWeight={800}
+  sx={{ color: "#6E1423" }}
+>
+  The Red Letter <br />
+  Club
+</Typography>
 
           <Typography sx={{ mt: 1, fontWeight: 600 }}>
             {theme.headline}

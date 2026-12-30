@@ -1,7 +1,12 @@
-import React from 'react';
-import { FaApple, FaGooglePlay, FaEnvelope, FaPhoneAlt, FaLeaf } from 'react-icons/fa';
-import { getSeason, SEASON_CONFIG } from './SEASON_CONFIG'; 
-
+import React from "react";
+import {
+  FaApple,
+  FaGooglePlay,
+  FaEnvelope,
+  FaPhoneAlt,
+  FaLeaf,
+} from "react-icons/fa";
+import { getSeason, SEASON_CONFIG } from "./SEASON_CONFIG";
 
 const categories = [
   "Energy Drinks",
@@ -21,7 +26,7 @@ const categories = [
   "Dals & Pulses",
   "Shampoo",
   "Oil & Ghee",
-  "Spices"
+  "Spices",
 ];
 
 const Footer = () => {
@@ -29,9 +34,9 @@ const Footer = () => {
   const theme = SEASON_CONFIG[currentSeason];
 
   return (
-    <footer className={`hidden md:block w-full ${theme.gradient} pt-10 pb-6 px-4 md:px-8 lg:px-16 border-t ${theme.border} text-gray-700 text-sm relative z-10`}>
-      
-   
+    <footer
+      className={`hidden md:block w-full ${theme.gradient} pt-10 pb-6 px-4 md:px-8 lg:px-16 border-t ${theme.border} text-gray-700 text-sm relative z-10`}
+    >
       {/* <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between gap-10">
         
 
@@ -102,21 +107,26 @@ const Footer = () => {
 
       {/* Bottom Section */}
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-xs text-gray-500 pb-10 md:pb-0">
-        <div className="flex flex-col gap-2 w-full md:w-auto">
+        <div className="flex flex-col gap-2 w-full md:w-auto font-black tracking-tighter text-[#6E1423] ">
           <p>© 2027 The Red Letter Club, All Rights Reserved.</p>
-          
         </div>
 
         <div className="flex flex-col md:items-end gap-2 w-full md:w-auto">
-            <h4 className={`font-semibold ${theme.primaryText}`}>Contact us</h4>
-            <div className="flex flex-col sm:flex-row gap-4">
-                <a href="mailto:sachinpg8@gmail.com" className={`flex items-center gap-2 hover:opacity-80 transition ${theme.accentText}`}>
-                    <FaEnvelope /> sachinpg8@gmail.com
-                </a>
-                <a href="tel:9342409003" className={`flex items-center gap-2 hover:opacity-80 transition ${theme.accentText}`}>
-                    <FaPhoneAlt /> 9342409003
-                </a>
-            </div>
+          <h4 className={`font-semibold ${theme.primaryText}`}>Contact us</h4>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <a
+              href="mailto:sachinpg8@gmail.com"
+              className={`flex items-center gap-2 hover:opacity-80 transition ${theme.accentText}`}
+            >
+              <FaEnvelope /> sachinpg8@gmail.com
+            </a>
+            <a
+              href="tel:9342409003"
+              className={`flex items-center gap-2 hover:opacity-80 transition ${theme.accentText}`}
+            >
+              <FaPhoneAlt /> 9342409003
+            </a>
+          </div>
         </div>
       </div>
     </footer>

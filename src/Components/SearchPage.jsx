@@ -236,9 +236,9 @@ export default function SearchPage() {
               <Leaf size={20} fill="currentColor" className="opacity-90" />
             </div>
             <div className="hidden sm:block">
-              <h1 className="text-xl font-bold text-gray-800 leading-tight">
-                The Red <span className="text-[#009661]"> Letter Club</span>
-              </h1>
+             <h1 className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
+  The Red Letter Club
+</h1>
               {/* <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mt-0.5">
                 Fresh & Organic
               </p> */}
