@@ -332,22 +332,93 @@ export default function CreativeCategoryPage() {
 
   /* ------------ CART ACTIONS (WITH LOADING) ------------ */
 
+  // const handleAddToCart = async (product_id) => {
+  //   if (cartLoadingId === product_id) return;
+
+  //   try {
+  //     setCartLoadingId(product_id);
+
+  //     await addToCartAPI(product_id, 1);
+  //     await refreshCart();
+  //   } catch (err) {
+  //     toast.error("Please login to add items");
+  //     navigate("/login");
+  //   } finally {
+  //     setCartLoadingId(null);
+  //   }
+  // };
+
+
+
   const handleAddToCart = async (product_id) => {
-    if (cartLoadingId === product_id) return;
+  if (cartLoadingId !== null) return;
 
-    try {
-      setCartLoadingId(product_id);
+  try {
+    setCartLoadingId(product_id);
 
-      await addToCartAPI(product_id, 1);
-      await refreshCart();
-    } catch (err) {
+    // Get latest stock from database
+    const response = await API.post("product/catitems", {
+      cate_id: id,
+      register_id: STORE_ID,
+    });
+
+    const items = response.data.data || [];
+
+    const product = items.find(
+      (p) => Number(p.product_id) === Number(product_id)
+    );
+
+    if (!product) {
+      toast.error("Product not available");
+      return;
+    }
+
+    const currentStock = Number(product.current_stock) || 0;
+
+    // Update latest stock in UI
+    setProducts(formatProducts(items));
+
+    // Get existing cart quantity
+    const cartResponse = await getCartAPI();
+    const latestCart = cartResponse.data.cart || [];
+
+    setCartItems(latestCart);
+
+    const cartItem = latestCart.find(
+      (c) => Number(c.product_id) === Number(product_id)
+    );
+
+    const existingQty = Number(cartItem?.quantity || 0);
+
+    // Check stock
+    if (currentStock <= 0) {
+      toast.error("Product is out of stock");
+      return;
+    }
+
+    if (existingQty + 1 > currentStock) {
+      toast.error(`Only ${currentStock} items available in stock`);
+      return;
+    }
+
+    // Add to cart only if stock is available
+    await addToCartAPI(product_id, 1);
+
+    await refreshCart();
+
+  } catch (err) {
+    if (err.response?.status === 401) {
       toast.error("Please login to add items");
       navigate("/login");
-    } finally {
-      setCartLoadingId(null);
+    } else {
+      toast.error(
+        err.response?.data?.message || "Unable to add item"
+      );
     }
-  };
-
+  } finally {
+    setCartLoadingId(null);
+  }
+};
   const handleRemoveFromCart = async (product_id) => {
     if (cartLoadingId === product_id) return;
 

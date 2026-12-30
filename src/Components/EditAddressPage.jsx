@@ -67,7 +67,7 @@ const EditAddressPage = () => {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
   const [detectedAddress, setDetectedAddress] = useState("");
-  
+    const [error, setError] = useState("");
   // Initialize state with ORIGINAL data
   const [address, setAddress] = useState({
     name: original?.name || "",
@@ -229,8 +229,21 @@ const EditAddressPage = () => {
 }
 
     } catch (e) {
-        console.error("Save error", e);
-    } finally {
+  console.error("Save error", e);
+
+  const msg =
+    e?.response?.data?.message || "Something went wrong. Please try again";
+
+  if (
+    msg.includes("unique_user_address") ||
+    msg.includes("duplicate key")
+  ) {
+    setError("This address already exists.");
+  } else {
+    setError(msg);
+  }
+}
+    finally {
         setLoading(false);
     }
   };
@@ -403,6 +416,11 @@ const EditAddressPage = () => {
                     )}
                   </div>
                 ))}
+                {error && (
+  <p className="mt-2 text-sm text-red-500">
+    {error}
+  </p>
+)}
               </div>
 
               {/* Save Button */}

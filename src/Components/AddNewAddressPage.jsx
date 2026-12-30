@@ -272,7 +272,7 @@ const AddNewAddressPage = () => {
       console.error(e);
 
       const msg =
-        e?.response?.data?.message || "Something went wrong. Please try again";
+        e?.response?.data?.message|| "Something went wrong. Please try again";
 
       if (
         msg.includes("unique_user_address") ||

@@ -181,21 +181,75 @@ export default function SearchPage() {
 
   /* ---------------- CART ACTIONS (WITH LOADING) ---------------- */
 
-  const handleAddToCart = async (product_id) => {
-    if (cartLoadingId === product_id) return;
+const handleAddToCart = async (product_id) => {
+  if (cartLoadingId !== null) return;
 
-    try {
-      setCartLoadingId(product_id);
+  try {
+    setCartLoadingId(product_id);
 
-      await addToCartAPI(product_id, 1);
-      await refreshCart();
-    } catch (err) {
+    // Fetch latest stock from database
+    const response = await API.post("product/SearchItems", {
+      searchtxt: cleanSearchText(query),
+      mode: 1,
+    });
+
+    const items = response.data.data || [];
+
+    // Update search results with latest stock
+    setAllProducts(items);
+
+    const product = items.find(
+      (p) => Number(p.id) === Number(product_id)
+    );
+
+    if (!product) {
+      toast.error("Product not available");
+      return;
+    }
+
+    const currentStock = Number(product.stock) || 0;
+
+    // Get latest cart quantity
+    const cartResponse = await getCartAPI();
+    const latestCart = cartResponse.data.cart || [];
+
+    setCartItems(latestCart);
+
+    const cartItem = latestCart.find(
+      (c) => Number(c.product_id) === Number(product_id)
+    );
+
+    const existingQty = Number(cartItem?.quantity || 0);
+
+    // Out of stock validation
+    if (currentStock <= 0) {
+      toast.error("Product is out of stock");
+      return;
+    }
+
+    // Maximum stock validation
+    if (existingQty + 1 > currentStock) {
+      toast.error(`Only ${currentStock} items available in stock`);
+      return;
+    }
+
+    // Add to cart
+    await addToCartAPI(product_id, 1);
+    await refreshCart();
+
+  } catch (err) {
+    if (err.response?.status === 401) {
       toast.error("Please login to add items");
       navigate("/login");
-    } finally {
-      setCartLoadingId(null);
+    } else {
+      toast.error(
+        err.response?.data?.message || "Unable to add product"
+      );
     }
-  };
+  } finally {
+    setCartLoadingId(null);
+  }
+};
 
   const handleRemoveFromCart = async (product_id) => {
     if (cartLoadingId === product_id) return;
