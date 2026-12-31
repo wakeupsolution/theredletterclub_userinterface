@@ -720,6 +720,7 @@ const Header = ({ theme, setMenuOpen, onOpenNotifications, cartCount }) => {
 };
 
 
+
 const BottomNav = ({ theme, cartCount }) => {
   const [active, setActive] = useState("home");
   const navigate = useNavigate();
@@ -740,10 +741,10 @@ const BottomNav = ({ theme, cartCount }) => {
 
   return (
     <div className="fixed bottom-6 inset-x-0 mx-auto w-[90%] md:hidden z-50">
-      {/* UPDATED: Solid background (no blur), thicker border, shadow for "Bold" look */}
-      <div className="bg-[#FFF5EA] border-2 border-[#DCC5A8] shadow-2xl shadow-[#DCC5A8] rounded-2xl flex justify-between items-center px-4 py-4">
+      <div className="bg-[#FFF5EA] border-2 border-[#DCC5A8] shadow-2xl shadow-[#840117]/15 rounded-2xl flex justify-between items-center px-4 py-4">
         {navItems.map((item) => {
           const isActive = active === item.id;
+
           if (item.special) {
             return (
               <button
@@ -752,24 +753,24 @@ const BottomNav = ({ theme, cartCount }) => {
                   setActive(item.id);
                   navigate(item.route);
                 }}
-                className={`relative -top-10 ${theme.primary} text-[#FFFFFF] p-4 rounded-full shadow-lg hover:scale-105 transition-transform border-4 border-[#DCC5A8]`}
+                className={`relative -top-10 bg-[#840117] text-[#FFFFFF] p-4 rounded-full shadow-lg hover:bg-[#5F0010] hover:scale-105 transition-transform border-4 border-[#F4E0C7]`}
               >
                 <item.icon size={28} />
 
                 {cartCount > 0 && (
                   <span
                     className="
-    absolute -top-1 -right-1
-    min-w-[20px] h-5
-    px-1
-    bg-[#840117]
-    text-[#FFFFFF]
-    text-xs
-    font-black
-    rounded-full
-    flex items-center justify-center
-    shadow-lg
-  "
+                      absolute -top-1 -right-1
+                      min-w-[20px] h-5
+                      px-1
+                      bg-[#D6A62E]
+                      text-[#1B1B1B]
+                      text-xs
+                      font-black
+                      rounded-full
+                      flex items-center justify-center
+                      shadow-lg
+                    "
                   >
                     {cartCount}
                   </span>
@@ -777,6 +778,7 @@ const BottomNav = ({ theme, cartCount }) => {
               </button>
             );
           }
+
           return (
             <button
               key={item.id}
@@ -785,13 +787,17 @@ const BottomNav = ({ theme, cartCount }) => {
                 navigate(item.route);
               }}
               className={`flex flex-col items-center justify-center w-12 gap-1 transition-all ${
-                isActive ? theme.primaryText : "text-[#1B1B1B]"
+                isActive
+                  ? "text-[#840117]"
+                  : "text-[#1B1B1B]"
               }`}
             >
-              {/* UPDATED: Thicker icons (strokeWidth) */}
               <item.icon size={24} strokeWidth={isActive ? 3 : 2.5} />
+
               {isActive && (
-                <span className="text-[10px] font-black">{item.label}</span>
+                <span className="text-[10px] font-black">
+                  {item.label}
+                </span>
               )}
             </button>
           );
@@ -800,6 +806,7 @@ const BottomNav = ({ theme, cartCount }) => {
     </div>
   );
 };
+
 // ✅ CLOUDINARY BANNERS (ONLY ONE SOURCE)
 // 3. MAIN PAGE CONTENT
 
