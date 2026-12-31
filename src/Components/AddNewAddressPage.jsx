@@ -15,36 +15,36 @@ import { useNavigate } from "react-router-dom";
 /* ---------------- SEASON CONFIG ---------------- */
 const SEASON_CONFIG = {
   winter: {
-    gradient: "bg-slate-50",
-    primary: "bg-indigo-600",
-    primaryRing: "focus:ring-indigo-600",
-    primaryText: "text-indigo-600",
-    border: "border-indigo-200",
-    light: "bg-indigo-50",
+    gradient: "bg-[#FFF5EA]",
+    primary: "bg-[#840117]",
+    primaryRing: "focus:ring-[#DCC5A8]",
+    primaryText: "text-[#1B1B1B]",
+    border: "border-[#DCC5A8]",
+    light: "bg-[#F4E0C7]",
   },
   summer: {
-    gradient: "bg-orange-50",
-    primary: "bg-orange-500",
-    primaryRing: "focus:ring-orange-500",
-    primaryText: "text-orange-600",
-    border: "border-orange-200",
-    light: "bg-orange-50",
+    gradient: "bg-[#F4E0C7]",
+    primary: "bg-[#840117]",
+    primaryRing: "focus:ring-[#DCC5A8]",
+    primaryText: "text-[#1B1B1B]",
+    border: "border-[#DCC5A8]",
+    light: "bg-[#F4E0C7]",
   },
   spring: {
-    gradient: "bg-emerald-50",
-    primary: "bg-emerald-600",
-    primaryRing: "focus:ring-emerald-600",
-    primaryText: "text-emerald-600",
-    border: "border-emerald-200",
-    light: "bg-emerald-50",
+    gradient: "bg-[#F4E0C7]",
+    primary: "bg-[#840117]",
+    primaryRing: "focus:ring-[#DCC5A8]",
+    primaryText: "text-[#1B1B1B]",
+    border: "border-[#DCC5A8]",
+    light: "bg-[#F4E0C7]",
   },
   monsoon: {
-    gradient: "bg-teal-50",
-    primary: "bg-teal-600",
-    primaryRing: "focus:ring-teal-600",
-    primaryText: "text-teal-600",
-    border: "border-teal-200",
-    light: "bg-teal-50",
+    gradient: "bg-[#F4E0C7]",
+    primary: "bg-[#840117]",
+    primaryRing: "focus:ring-[#DCC5A8]",
+    primaryText: "text-[#1B1B1B]",
+    border: "border-[#DCC5A8]",
+    light: "bg-[#F4E0C7]",
   },
 };
 
@@ -310,15 +310,15 @@ const AddNewAddressPage = () => {
   ];
 
   return (
-    <div className={`min-h-screen ${theme.gradient} font-sans text-slate-800`}>
+    <div className={`min-h-screen ${theme.gradient} font-sans text-[#1B1B1B]`}>
       {/* HEADER */}
-      <div className="bg-white/80 backdrop-blur-md sticky top-0 z-30 border-b border-slate-200">
+      <div className="bg-[#FFF5EA] backdrop-blur-md sticky top-0 z-30 border-b border-[#DCC5A8]">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center gap-4">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 rounded-full hover:bg-slate-100 transition-colors"
+            className="p-2 rounded-full bg-[#5F0010] transition-colors"
           >
-            <ArrowLeft size={20} className="text-slate-600" />
+            <ArrowLeft size={20} className="text-[#1B1B1B]" />
           </button>
           <h1 className="font-bold text-xl tracking-tight">Add New Address</h1>
         </div>
@@ -328,16 +328,16 @@ const AddNewAddressPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT COLUMN: MAP */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-            <div className="bg-white p-1 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden group">
+            <div className="bg-[#FFF5EA] p-1 rounded-3xl shadow-xl shadow-[#DCC5A8] border border-[#DCC5A8] relative overflow-hidden group">
               {/* Map Search Overlay */}
               <div className="absolute top-4 left-4 right-4 z-10">
                 <div className="relative shadow-lg rounded-xl">
-                  <div className="absolute left-3 top-3 text-slate-400">
+                  <div className="absolute left-3 top-3 text-[#1B1B1B]">
                     <Search size={18} />
                   </div>
                   <input
                     ref={searchInputRef}
-                    className="w-full pl-10 pr-4 py-3 bg-white rounded-xl text-sm font-medium outline-none focus:ring-2 ring-indigo-500/20 text-slate-700 placeholder:text-slate-400"
+                    className="w-full pl-10 pr-4 py-3 bg-[#FFF5EA] rounded-xl text-sm font-medium outline-none focus:ring-2 ring-[#DCC5A8] text-[#1B1B1B] placeholder:text-[#1B1B1B]"
                     placeholder="Search location..."
                   />
                 </div>
@@ -346,7 +346,7 @@ const AddNewAddressPage = () => {
               {/* Map Container */}
               <div
                 ref={mapRef}
-                className="h-[400px] w-full rounded-2xl bg-slate-100"
+                className="h-[400px] w-full rounded-2xl bg-[#F4E0C7]"
               />
 
               {/* Center Pin Indicator */}
@@ -367,8 +367,8 @@ const AddNewAddressPage = () => {
                 border-2 font-semibold transition-all duration-200
                 ${
                   loading
-                    ? "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed"
-                    : `bg-white ${theme.border} ${theme.primaryText} hover:${theme.light} hover:border-transparent shadow-sm`
+                    ? "bg-[#FFF5EA] border-[#DCC5A8] text-[#1B1B1B] cursor-not-allowed"
+                    : `bg-[#FFF5EA] ${theme.border} ${theme.primaryText} hover:${theme.light} border-[#5F0010] shadow-sm`
                 }
               `}
             >
@@ -382,7 +382,7 @@ const AddNewAddressPage = () => {
 
             {/* Detected Address Display */}
             {detectedAddress && (
-              <div className="bg-white/60 backdrop-blur border border-slate-200 p-4 rounded-xl text-sm text-slate-600 flex gap-3 items-start">
+              <div className="bg-[#FFF5EA] backdrop-blur border border-[#DCC5A8] p-4 rounded-xl text-sm text-[#1B1B1B] flex gap-3 items-start">
                 <MapPin
                   className={`shrink-0 mt-0.5 ${theme.primaryText}`}
                   size={16}
@@ -394,10 +394,10 @@ const AddNewAddressPage = () => {
 
           {/* RIGHT COLUMN: FORM */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-8 relative overflow-hidden">
+            <div className="bg-[#FFF5EA] rounded-3xl shadow-sm border border-[#DCC5A8] p-6 md:p-8 relative overflow-hidden">
               {/* ---------------- LOADING OVERLAY ---------------- */}
               {loading && (
-                <div className="absolute inset-0 z-20 bg-white/60 backdrop-blur-[2px] flex flex-col items-center justify-center text-slate-500 rounded-3xl">
+                <div className="absolute inset-0 z-20 bg-[#FFF5EA] backdrop-blur-[2px] flex flex-col items-center justify-center text-[#1B1B1B] rounded-3xl">
                   <Loader2
                     size={40}
                     className={`animate-spin mb-2 ${theme.primaryText}`}
@@ -410,7 +410,7 @@ const AddNewAddressPage = () => {
               {/* ------------------------------------------------- */}
 
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-lg font-bold text-slate-800">
+                <h2 className="text-lg font-bold text-[#1B1B1B]">
                   Address Details
                 </h2>
                 <span
@@ -422,7 +422,7 @@ const AddNewAddressPage = () => {
 
               {/* Address Type Selector */}
               <div className="mb-8">
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
+                <label className="block text-xs font-bold text-[#1B1B1B] uppercase tracking-wider mb-3">
                   Address Type
                 </label>
                 <div className="grid grid-cols-3 gap-3">
@@ -440,8 +440,8 @@ const AddNewAddressPage = () => {
                           flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-semibold transition-all duration-200
                           ${
                             active
-                              ? `${theme.primary} border-transparent text-white shadow-md shadow-indigo-200`
-                              : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300"
+                              ? `${theme.primary} border-[#DCC5A8] text-[#FFFFFF] shadow-md shadow-[#DCC5A8]`
+                              : "bg-[#FFF5EA] border-[#DCC5A8] text-[#1B1B1B] bg-[#5F0010] border-[#5F0010]"
                           }
                         `}
                       >
@@ -457,10 +457,10 @@ const AddNewAddressPage = () => {
               <div className="grid grid-cols-2 gap-x-4 gap-y-5">
                 {formFields.map(({ label, key, colSpan }) => (
                   <div key={key} className={colSpan}>
-                    <label className="block text-xs font-semibold text-slate-500 mb-1.5 ml-1">
+                    <label className="block text-xs font-semibold text-[#1B1B1B] mb-1.5 ml-1">
                       {label}
                       {(key === "name" || key === "phone") && (
-                        <span className="text-red-500 ml-1">*</span>
+                        <span className="text-[#1B1B1B] ml-1">*</span>
                       )}
                     </label>
 
@@ -475,18 +475,18 @@ const AddNewAddressPage = () => {
                         w-full px-4 py-3 rounded-xl border
                         ${
                           loading
-                            ? "bg-slate-100 text-slate-400"
-                            : "bg-slate-50 text-slate-700"
+                            ? "bg-[#F4E0C7] text-[#1B1B1B]"
+                            : "bg-[#FFF5EA] text-[#1B1B1B]"
                         }
                         ${
                           errors[key]
-                            ? "border-red-400 ring-2 ring-red-200"
-                            : "border-slate-200"
+                            ? "border-[#DCC5A8] ring-2 ring-[#DCC5A8]"
+                            : "border-[#DCC5A8]"
                         }
                         text-sm font-medium transition-all
-                        focus:bg-white focus:outline-none focus:ring-2
+                        focus:bg-[#FFF5EA] focus:outline-none focus:ring-2
                         ${
-                          errors[key] ? "focus:ring-red-300" : theme.primaryRing
+                          errors[key] ? "focus:ring-[#DCC5A8]" : theme.primaryRing
                         }
                       `}
                       placeholder={`Enter ${label.toLowerCase()}`}
@@ -495,7 +495,7 @@ const AddNewAddressPage = () => {
                     />
 
                     {errors[key] && (
-                      <p className="mt-1 text-xs text-red-500 font-medium ml-1">
+                      <p className="mt-1 text-xs text-[#1B1B1B] font-medium ml-1">
                         {errors[key]}
                       </p>
                     )}
@@ -504,9 +504,9 @@ const AddNewAddressPage = () => {
               </div>
 
               {/* Save Button */}
-              <div className="mt-8 pt-6 border-t border-slate-100">
+              <div className="mt-8 pt-6 border-t border-[#DCC5A8]">
                 {apiError && (
-                  <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-semibold">
+                  <div className="mb-4 p-3 rounded-xl bg-[#F4E0C7] border border-[#DCC5A8] text-[#1B1B1B] text-sm font-semibold">
                     {apiError}
                   </div>
                 )}
@@ -515,10 +515,10 @@ const AddNewAddressPage = () => {
                   onClick={saveAddress}
                   disabled={loading} // Prevent save during loading
                   className={`
-                        w-full py-4 rounded-xl text-white font-bold text-lg shadow-xl shadow-indigo-100 
+                        w-full py-4 rounded-xl text-[#FFFFFF] font-bold text-lg shadow-xl shadow-[#DCC5A8] 
                         ${
                           loading
-                            ? "bg-slate-400 cursor-wait"
+                            ? "bg-[#DCC5A8] cursor-wait"
                             : `${theme.primary} hover:opacity-90 active:scale-[0.98]`
                         }
                         transition-all flex justify-center items-center gap-2

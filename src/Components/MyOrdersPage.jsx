@@ -45,16 +45,16 @@ const MyOrdersPage = () => {
 
       statusColor:
         o.order_status === "Delivered"
-          ? "text-green-600"
+          ? "text-[#1B1B1B]"
           : o.order_status === "Cancelled"
-          ? "text-red-600"
-          : "text-blue-600",
+          ? "text-[#1B1B1B]"
+          : "text-[#1B1B1B]",
       bg:
         o.order_status === "Delivered"
-          ? "bg-green-50"
+          ? "bg-[#F4E0C7]"
           : o.order_status === "Cancelled"
-          ? "bg-red-50"
-          : "bg-blue-50",
+          ? "bg-[#F4E0C7]"
+          : "bg-[#F4E0C7]",
       icon:
         o.order_status === "Delivered"
           ? CheckCircle2
@@ -133,7 +133,7 @@ const MyOrdersPage = () => {
   return (
     <div className={`min-h-screen ${theme.gradient} pb-10`}>
       {/* HEADER */}
-      <div className="bg-white sticky top-0 z-20 shadow-sm border-b">
+      <div className="bg-[#FFF5EA] sticky top-0 z-20 shadow-sm border-b">
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
@@ -153,7 +153,7 @@ const MyOrdersPage = () => {
                 className={`pb-3 border-b-2 font-bold capitalize ${
                   activeTab === tab
                     ? `${theme.primaryText} border-current`
-                    : "text-slate-400 border-transparent"
+                    : "text-[#1B1B1B] border-[#DCC5A8]"
                 }`}
               >
                   {tab === "past" ? "Shipped Orders" : "Active Orders"}
@@ -167,21 +167,21 @@ const MyOrdersPage = () => {
       <div className="max-w-6xl mx-auto p-4 space-y-6">
         {/* FILTER BAR */}
         <div className="flex justify-between items-center">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[#1B1B1B]">
             Showing {displayedOrders.length} orders
           </p>
 
           <div className="relative">
             <button
               onClick={() => setIsFilterOpen(!isFilterOpen)}
-              className="flex items-center gap-2 bg-white px-4 py-2 rounded-xl border"
+              className="flex items-center gap-2 bg-[#FFF5EA] px-4 py-2 rounded-xl border"
             >
               <Filter className="w-4 h-4" />
               {statusFilter}
             </button>
 
             {isFilterOpen && (
-              <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border">
+              <div className="absolute right-0 mt-2 w-48 bg-[#FFF5EA] rounded-xl shadow-lg border">
                 {availableStatuses.map((status) => (
                   <button
                     key={status}
@@ -189,11 +189,11 @@ const MyOrdersPage = () => {
                       setStatusFilter(status);
                       setIsFilterOpen(false);
                     }}
-                    className="w-full px-4 py-2 text-left hover:bg-slate-50 flex justify-between"
+                    className="w-full px-4 py-2 text-left bg-[#5F0010] flex justify-between"
                   >
                     {status}
                     {statusFilter === status && (
-                      <Check className="w-4 h-4 text-green-600" />
+                      <Check className="w-4 h-4 text-[#1B1B1B]" />
                     )}
                   </button>
                 ))}
@@ -204,7 +204,7 @@ const MyOrdersPage = () => {
 
         {/* LOADING */}
         {loading && (
-          <div className="flex justify-center py-24 text-slate-500 font-semibold">
+          <div className="flex justify-center py-24 text-[#1B1B1B] font-semibold">
             Loading orders...
           </div>
         )}
@@ -223,7 +223,7 @@ const MyOrdersPage = () => {
             {displayedOrders.map((order) => (
               <div
                 key={order.order_id}
-                className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all"
+                className="bg-[#FFF5EA] rounded-2xl border border-[#DCC5A8] shadow-sm hover:shadow-md transition-all"
               >
                 {/* TOP */}
                 <div className="p-5 flex justify-between items-start">
@@ -241,16 +241,16 @@ const MyOrdersPage = () => {
                         {order.status}
                       </p>
 
-                      <div className="flex items-center gap-1 text-xs text-slate-400 mt-1">
+                      <div className="flex items-center gap-1 text-xs text-[#1B1B1B] mt-1">
                         <Clock className="w-3.5 h-3.5" />
                        {new Date(order.date).toLocaleDateString("en-GB")}
                       </div>
 
-                      <p className="text-xs text-slate-500 mt-2">
+                      <p className="text-xs text-[#1B1B1B] mt-2">
                         {order.itemCount} items
                       </p>
                       {order.originalStatus === "delivered" && (
-                        <p className="text-xs text-purple-600 mt-2 font-medium">
+                        <p className="text-xs text-[#1B1B1B] mt-2 font-medium">
                           Your order has been shipped. Check your whatsapp
                            number for tracking details.
                         </p>
@@ -259,23 +259,23 @@ const MyOrdersPage = () => {
                   </div>
 
                   <div className="text-right">
-                    <p className="text-xs text-slate-400 font-semibold">
+                    <p className="text-xs text-[#1B1B1B] font-semibold">
                       ORDER NO{" "}
                     </p>
-                    <p className="font-bold text-slate-800">
+                    <p className="font-bold text-[#1B1B1B]">
                       #{order.id.replace(/\D/g, "")}
                     </p>
                   </div>
                 </div>
 
                 {/* DIVIDER */}
-                <div className="border-t border-slate-100" />
+                <div className="border-t border-[#DCC5A8]" />
 
                 {/* BOTTOM */}
                 <div className="p-5 flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-slate-400">Total Amount</p>
-                    <p className="text-xl font-bold text-slate-900">
+                    <p className="text-xs text-[#1B1B1B]">Total Amount</p>
+                    <p className="text-xl font-bold text-[#1B1B1B]">
                       ₹{order.total}
                     </p>
                   </div>
@@ -286,7 +286,7 @@ const MyOrdersPage = () => {
                         onClick={() =>
                           navigate(`/track-order/${order.order_id}`)
                         }
-                        className={`px-5 py-2.5 rounded-xl text-sm font-semibold text-white ${theme.primary} hover:brightness-110 transition`}
+                        className={`px-5 py-2.5 rounded-xl text-sm font-semibold text-[#FFFFFF] ${theme.primary} hover:brightness-110 transition`}
                       >
                         Track Order
                       </button>
@@ -301,8 +301,8 @@ const MyOrdersPage = () => {
                         className="
     flex items-center justify-center gap-2 flex-1
     py-2.5 px-4 rounded-lg
-    bg-indigo-600 text-white
-    hover:bg-indigo-700
+    bg-[#840117] text-[#FFFFFF]
+    bg-[#5F0010]
     disabled:opacity-60 disabled:cursor-not-allowed
   "
                       >
@@ -316,7 +316,7 @@ const MyOrdersPage = () => {
 
                     <button
                       onClick={() => navigate(`/order/${order.order_id}`)}
-                      className="px-4 py-2.5 rounded-xl border text-sm font-semibold flex items-center gap-1 hover:bg-slate-50"
+                      className="px-4 py-2.5 rounded-xl border text-sm font-semibold flex items-center gap-1 bg-[#5F0010]"
                     >
                       Details <ChevronRight className="w-4 h-4" />
                     </button>

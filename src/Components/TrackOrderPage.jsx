@@ -86,40 +86,40 @@ const TrackOrderPage = () => {
   }, [orderid]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-slate-100 flex flex-col">
+    <div className="min-h-screen bg-gradient-to-br from-[#840117] to-[#5F0010] flex flex-col">
       {/* HEADER */}
-      <div className="p-4 flex justify-between items-center bg-white shadow">
+      <div className="p-4 flex justify-between items-center bg-[#FFF5EA] shadow">
         <button
           onClick={() => navigate(-1)}
-          className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center"
+          className="w-10 h-10 rounded-full bg-[#F4E0C7] flex items-center justify-center"
         >
           <ArrowLeft size={20} />
         </button>
 
         <div className="font-bold">Order #{orderid || "--"}</div>
 
-        <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-full bg-[#F4E0C7] flex items-center justify-center">
           <MoreVertical size={18} />
         </div>
       </div>
 
       {/* MAP MOCK */}
-      <div className="h-[35vh] bg-slate-200 flex items-center justify-center">
-        <div className="bg-indigo-600 p-4 rounded-full text-white animate-bounce shadow-xl">
+      <div className="h-[35vh] bg-[#DCC5A8] flex items-center justify-center">
+        <div className="bg-[#840117] p-4 rounded-full text-[#FFFFFF] animate-bounce shadow-xl">
           <Truck size={26} />
         </div>
       </div>
 
       {/* TRACKING */}
-      <div className="bg-white rounded-t-3xl -mt-6 p-6 flex-1">
+      <div className="bg-[#FFF5EA] rounded-t-3xl -mt-6 p-6 flex-1">
         {loading && (
-          <p className="text-center text-slate-500 font-semibold mb-4">
+          <p className="text-center text-[#1B1B1B] font-semibold mb-4">
             Loading tracking status...
           </p>
         )}
 
         <div className="relative">
-          <div className="absolute left-[18px] top-2 bottom-2 w-0.5 bg-slate-200" />
+          <div className="absolute left-[18px] top-2 bottom-2 w-0.5 bg-[#DCC5A8]" />
 
           <div className="space-y-6">
             {trackingSteps.map((step, i) => (
@@ -128,10 +128,10 @@ const TrackOrderPage = () => {
                   className={`w-10 h-10 rounded-full flex items-center justify-center border-2
                   ${
                     step.status === "completed"
-                      ? "bg-indigo-600 border-indigo-600 text-white"
+                      ? "bg-[#840117] border-[#DCC5A8] text-[#FFFFFF]"
                       : step.status === "current"
-                      ? "bg-white border-indigo-400 text-indigo-600 ring-4 ring-indigo-100"
-                      : "bg-white border-slate-300 text-slate-300"
+                      ? "bg-[#FFF5EA] border-[#DCC5A8] text-[#1B1B1B] ring-4 ring-[#DCC5A8]"
+                      : "bg-[#FFF5EA] border-[#DCC5A8] text-[#1B1B1B]"
                   }`}
                 >
                   {step.status === "completed" ? (
@@ -147,21 +147,21 @@ const TrackOrderPage = () => {
                   <h4
                     className={`text-sm font-bold ${
                       step.status === "pending"
-                        ? "text-slate-400"
-                        : "text-slate-800"
+                        ? "text-[#1B1B1B]"
+                        : "text-[#1B1B1B]"
                     }`}
                   >
                     {step.label}
                   </h4>
 
                   {step.time && (
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-[#1B1B1B] mt-1">
                       {step.time}
                     </p>
                   )}
 
                   {step.status === "current" && (
-                    <p className="text-xs text-indigo-600 font-semibold mt-1">
+                    <p className="text-xs text-[#1B1B1B] font-semibold mt-1">
                       In progress
                     </p>
                   )}

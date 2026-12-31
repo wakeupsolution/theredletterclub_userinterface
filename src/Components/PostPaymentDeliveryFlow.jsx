@@ -70,26 +70,26 @@ const PostPaymentDeliveryFlow = ({ order_id }) => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen bg-green-50 p-6 text-center">
+    <div className="flex flex-col items-center justify-center h-screen bg-[#F4E0C7] p-6 text-center">
 
       {/* ✅ Payment Success */}
-      <div className="bg-white p-5 rounded-full shadow-lg mb-4">
-        <Check size={60} className="text-green-600" />
+      <div className="bg-[#FFF5EA] p-5 rounded-full shadow-lg mb-4">
+        <Check size={60} className="text-[#1B1B1B]" />
       </div>
 
-      <h2 className="text-2xl font-bold text-gray-800">
+      <h2 className="text-2xl font-bold text-[#1B1B1B]">
         Order Placed Successfully
       </h2>
 
-      <p className="text-gray-500 mt-2 mb-6">
+      <p className="text-[#1B1B1B] mt-2 mb-6">
         Your items are being prepared 🚚
       </p>
 
       {/* ⭐ REVIEW UI (First User Only – 20 sec) */}
       {showReview && (
-        <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-md mb-6">
-          <div className="w-16 h-16 bg-gray-200 rounded-full mx-auto mb-3 flex items-center justify-center">
-            <User size={32} className="text-gray-500" />
+        <div className="bg-[#FFF5EA] rounded-xl shadow-lg p-6 w-full max-w-md mb-6">
+          <div className="w-16 h-16 bg-[#DCC5A8] rounded-full mx-auto mb-3 flex items-center justify-center">
+            <User size={32} className="text-[#1B1B1B]" />
           </div>
 
           <h3 className="font-bold text-lg mb-1">
@@ -103,8 +103,8 @@ const PostPaymentDeliveryFlow = ({ order_id }) => {
                 size={34}
                 className={`cursor-pointer ${
                   star <= rating
-                    ? "fill-yellow-400 text-yellow-400"
-                    : "text-gray-300"
+                    ? "fill-[#840117] text-[#1B1B1B]"
+                    : "text-[#1B1B1B]"
                 }`}
                 onClick={() => setRating(star)}
               />
@@ -118,8 +118,8 @@ const PostPaymentDeliveryFlow = ({ order_id }) => {
                 onClick={() => toggleTag(tag)}
                 className={`px-3 py-1 rounded-full text-xs border ${
                   selectedTags.includes(tag)
-                    ? "bg-green-100 border-green-500 text-green-700"
-                    : "border-gray-300 text-gray-600"
+                    ? "bg-[#840117] border-[#DCC5A8] text-[#1B1B1B]"
+                    : "border-[#DCC5A8] text-[#1B1B1B]"
                 }`}
               >
                 {tag}
@@ -129,7 +129,7 @@ const PostPaymentDeliveryFlow = ({ order_id }) => {
 
           <button
             onClick={submitFeedback}
-            className="w-full bg-green-600 text-white py-2 rounded-lg font-semibold"
+            className="w-full bg-[#840117] text-[#FFFFFF] py-2 rounded-lg font-semibold"
           >
             Submit Review
           </button>
@@ -139,7 +139,7 @@ const PostPaymentDeliveryFlow = ({ order_id }) => {
       {/* 🚚 TRACK ORDER BUTTON */}
       <button
         onClick={() => navigate("/orders")}
-        className="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold shadow hover:bg-blue-700 transition"
+        className="flex items-center gap-2 bg-[#840117] text-[#FFFFFF] px-6 py-3 rounded-xl font-semibold shadow bg-[#5F0010] transition"
       >
         <Truck size={20} />
         Track Order

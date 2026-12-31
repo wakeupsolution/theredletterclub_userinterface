@@ -70,8 +70,8 @@ const NOTIFICATIONS = [
     msg: "Your order #12345 has been delivered successfully.",
     time: "2 mins ago",
     icon: Package,
-    color: "text-green-600",
-    bg: "bg-green-50",
+    color: "text-[#1B1B1B]",
+    bg: "bg-[#F4E0C7]",
   },
   {
     id: 2,
@@ -80,8 +80,8 @@ const NOTIFICATIONS = [
     msg: "Flash sale is live! Get fresh apples at half price.",
     time: "1 hour ago",
     icon: Percent,
-    color: "text-red-600",
-    bg: "bg-red-50",
+    color: "text-[#1B1B1B]",
+    bg: "bg-[#F4E0C7]",
   },
   {
     id: 3,
@@ -90,8 +90,8 @@ const NOTIFICATIONS = [
     msg: "₹50 cashback added to your SB Wallet.",
     time: "Yesterday",
     icon: CreditCard,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-[#1B1B1B]",
+    bg: "bg-[#F4E0C7]",
   },
   {
     id: 4,
@@ -100,8 +100,8 @@ const NOTIFICATIONS = [
     msg: "Deliveries might be slightly delayed due to rain.",
     time: "Yesterday",
     icon: CloudRain,
-    color: "text-gray-600",
-    bg: "bg-gray-100",
+    color: "text-[#1B1B1B]",
+    bg: "bg-[#F4E0C7]",
   },
 ];
 
@@ -109,7 +109,7 @@ const NOTIFICATIONS = [
 
 const SectionHeader = ({ title, action = "See All", icon: Icon, theme }) => (
   <div className="flex justify-between items-end px-1 mb-4">
-    <h3 className="text-lg md:text-xl font-bold text-gray-800 flex items-center gap-2">
+    <h3 className="text-lg md:text-xl font-bold text-[#1B1B1B] flex items-center gap-2">
       {Icon && <Icon size={20} className={theme.primaryText} />}
       {title}
     </h3>
@@ -146,35 +146,35 @@ const ProductCardVertical = ({
 
   return (
     <div
-      className={`min-w-[150px] md:min-w-[180px] bg-white rounded-xl p-3 shadow-sm border border-gray-100 
+      className={`min-w-[150px] md:min-w-[180px] bg-[#FFF5EA] rounded-xl p-3 shadow-sm border border-[#DCC5A8] 
       ${isOutOfStock ? "opacity-70" : "hover:shadow-lg"} transition-all group`}
     >
       {/* IMAGE */}
-      <div className="h-28 md:h-36 bg-gray-50 rounded-lg mb-3 relative overflow-hidden">
+      <div className="h-28 md:h-36 bg-[#FFF5EA] rounded-lg mb-3 relative overflow-hidden">
         <img
           src={product.img}
           alt={product.name}
-          className={`w-full h-full object-cover mix-blend-multiply transition-transform duration-500
+          className={`w-full h-full object-contain transition-transform duration-500
           ${isOutOfStock ? "blur-sm grayscale" : "group-hover:scale-110"}`}
         />
 
         {/* DISCOUNT */}
         {showDiscount && product.discount && !isOutOfStock && (
-          <span className="absolute top-2 left-2 bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow-sm">
+          <span className="absolute top-2 left-2 bg-[#840117] text-[#FFFFFF] text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow-sm">
             {product.discount} OFF
           </span>
         )}
 
         {/* OUT OF STOCK BADGE */}
         {isOutOfStock && (
-          <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs font-bold">
+          <span className="absolute inset-0 flex items-center justify-center bg-[#1B1B1B] text-[#FFFFFF] text-xs font-bold">
             OUT OF STOCK
           </span>
         )}
 
         {/* WISHLIST */}
         {/* {!isOutOfStock && (
-          <button className="absolute top-2 right-2 bg-white/80 p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-sm hover:text-red-500">
+          <button className="absolute top-2 right-2 bg-[#FFF5EA] p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-sm text-[#5F0010]">
             <Heart size={14} />
           </button>
         )} */}
@@ -182,22 +182,22 @@ const ProductCardVertical = ({
 
       {/* CONTENT */}
       <div className="space-y-1">
-        <p className="text-[10px] text-gray-400 font-bold uppercase">
+        <p className="text-[10px] text-[#1B1B1B] font-bold uppercase">
           {product.weight}
         </p>
 
-        <h4 className="font-bold text-gray-800 text-sm line-clamp-2 h-10">
+        <h4 className="font-bold text-[#1B1B1B] text-sm line-clamp-2 h-10">
           {product.name}
         </h4>
 
         <div className="flex justify-between items-center mt-2">
           <div className="flex flex-col">
             {product.oldPrice > product.price && (
-              <span className="text-xs text-gray-400 line-through">
+              <span className="text-xs text-[#1B1B1B] line-through">
                 ₹{product.oldPrice}
               </span>
             )}
-            <span className="text-sm font-black text-gray-900">
+            <span className="text-sm font-black text-[#1B1B1B]">
               ₹{product.price}
             </span>
           </div>
@@ -210,7 +210,7 @@ const ProductCardVertical = ({
               className={`p-2 rounded-lg transition
                 ${
                   isOutOfStock
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                    ? "bg-[#DCC5A8] text-[#1B1B1B] cursor-not-allowed"
                     : `${theme.accent} ${theme.primaryText} hover:scale-105`
                 }
               `}
@@ -223,7 +223,7 @@ const ProductCardVertical = ({
             >
               <button
                 onClick={handleDecrement}
-                className="bg-white rounded p-0.5 shadow-sm text-gray-800 hover:scale-110 transition"
+                className="bg-[#FFF5EA] rounded p-0.5 shadow-sm text-[#1B1B1B] hover:scale-110 transition"
               >
                 <Minus size={14} strokeWidth={3} />
               </button>
@@ -234,10 +234,10 @@ const ProductCardVertical = ({
               </span>
               <button
                 onClick={handleIncrement}
-                className="bg-white rounded p-0.5 shadow-sm text-gray-800 hover:scale-110 transition"
+                className="bg-[#FFF5EA] rounded p-0.5 shadow-sm text-[#1B1B1B] hover:scale-110 transition"
               >
                 {loading ? (
-                  <div className="w-4 h-4 border-2 border-gray-300 border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-[#DCC5A8] border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <Plus size={14} />
                 )}
@@ -279,36 +279,36 @@ const RecommendedProductCard = ({
 
   return (
     <div
-      className={`bg-white rounded-2xl p-3 shadow-sm border border-gray-100 transition-all duration-300 group
+      className={`bg-[#FFF5EA] rounded-2xl p-3 shadow-sm border border-[#DCC5A8] transition-all duration-300 group
       ${isOutOfStock ? "opacity-70" : "hover:shadow-xl hover:-translate-y-1"}`}
     >
       {/* IMAGE */}
-      <div className="relative h-32 md:h-40 mb-3 rounded-xl overflow-hidden bg-gray-50">
+      <div className="relative h-32 md:h-40 mb-3 rounded-xl overflow-hidden bg-[#FFF5EA]">
         {/* 🔥 FIXED IMAGE loading FOR PRODUCTS 🔥 */}
         <img
           src={prod.img}
           alt={prod.name}
-          className={`w-full h-full object-cover mix-blend-multiply transition-transform duration-500
+          className={`w-full h-full object-contain transition-transform duration-500
           ${isOutOfStock ? "blur-sm grayscale" : "group-hover:scale-110"}`}
         />
 
         {/* WISHLIST */}
         {/* {!isOutOfStock && (
-          <button className="absolute top-2 right-2 bg-white/80 backdrop-blur p-1.5 rounded-full text-gray-400 hover:text-red-500 transition shadow-sm">
+          <button className="absolute top-2 right-2 bg-[#FFF5EA] backdrop-blur p-1.5 rounded-full text-[#1B1B1B] text-[#5F0010] transition shadow-sm">
             <Heart size={14} />
           </button>
         )} */}
 
         {/* ORGANIC */}
         {idx % 3 === 0 && !isOutOfStock && (
-          <span className="absolute bottom-0 left-0 bg-green-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-tr-lg">
+          <span className="absolute bottom-0 left-0 bg-[#840117] text-[#FFFFFF] text-[9px] font-bold px-2 py-0.5 rounded-tr-lg">
             ORGANIC
           </span>
         )}
 
         {/* OUT OF STOCK OVERLAY */}
         {isOutOfStock && (
-          <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs font-bold tracking-widest">
+          <span className="absolute inset-0 flex items-center justify-center bg-[#1B1B1B] text-[#FFFFFF] text-xs font-bold tracking-widest">
             OUT OF STOCK
           </span>
         )}
@@ -316,19 +316,19 @@ const RecommendedProductCard = ({
 
       {/* CONTENT */}
       <div className="space-y-1">
-        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+        <p className="text-[10px] text-[#1B1B1B] font-bold uppercase tracking-wider">
           {prod.weight}
         </p>
 
-        <h4 className="font-bold text-gray-800 text-sm leading-tight line-clamp-2 min-h-[2.5em]">
+        <h4 className="font-bold text-[#1B1B1B] text-sm leading-tight line-clamp-2 min-h-[2.5em]">
           {prod.name}
         </h4>
 
         <div className="flex items-center gap-2 mt-2">
-          <span className="text-lg font-black text-gray-900">
+          <span className="text-lg font-black text-[#1B1B1B]">
             ₹{prod.price}
           </span>
-          <span className="text-xs text-gray-400 line-through">
+          <span className="text-xs text-[#1B1B1B] line-through">
             ₹{prod.oldPrice}
           </span>
         </div>
@@ -341,10 +341,10 @@ const RecommendedProductCard = ({
             className={`w-full mt-3 py-2 rounded-xl text-xs font-bold border transition-colors
             ${
               isOutOfStock
-                ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                : `${theme.cardBg.replace("bg-white/80", "bg-transparent")} ${
+                ? "bg-[#DCC5A8] text-[#1B1B1B] cursor-not-allowed"
+                : `${theme.cardBg.replace("bg-[#FFF5EA]", "bg-[#840117]")} ${
                     theme.primaryText
-                  } hover:${theme.primary} hover:text-white`
+                  } hover:${theme.primary} text-[#5F0010]`
             }
           flex items-center justify-center gap-2`}
           >
@@ -352,17 +352,17 @@ const RecommendedProductCard = ({
             {!isOutOfStock && <Plus size={14} strokeWidth={3} />}
           </button>
         ) : (
-          <div className="w-full mt-3 flex items-center justify-between bg-gray-100 rounded-xl p-1">
+          <div className="w-full mt-3 flex items-center justify-between bg-[#F4E0C7] rounded-xl p-1">
             <button
               onClick={handleDecrement}
-              className="p-1.5 bg-white rounded-lg shadow-sm text-gray-800 hover:text-red-600"
+              className="p-1.5 bg-[#FFF5EA] rounded-lg shadow-sm text-[#1B1B1B] text-[#5F0010]"
             >
               <Minus size={16} strokeWidth={3} />
             </button>
-            <span className="font-black text-sm text-gray-800">{qty}</span>
+            <span className="font-black text-sm text-[#1B1B1B]">{qty}</span>
             <button
               onClick={handleIncrement}
-              className="p-1.5 bg-white rounded-lg shadow-sm text-gray-800 hover:text-green-600"
+              className="p-1.5 bg-[#FFF5EA] rounded-lg shadow-sm text-[#1B1B1B] text-[#5F0010]"
             >
               <Plus size={16} strokeWidth={3} />
             </button>
@@ -399,8 +399,8 @@ const HorizontalScrollRow = ({
     ))}
 
     {/* View All inside same return ✅ */}
-    {/* <div className="min-w-[100px] flex flex-col items-center justify-center text-gray-400 cursor-pointer group">
-      <div className="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center transition">
+    {/* <div className="min-w-[100px] flex flex-col items-center justify-center text-[#1B1B1B] cursor-pointer group">
+      <div className="w-12 h-12 rounded-full border-2 border-[#DCC5A8] flex items-center justify-center transition">
         <ArrowRight size={20} />
       </div>
       <span className="text-xs font-bold mt-2">View All</span>
@@ -413,7 +413,7 @@ const NotificationDrawer = ({ isOpen, onClose, theme }) => {
     <>
       {/* Backdrop */}
       <div
-        className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] transition-opacity duration-300 ${
+        className={`fixed inset-0 bg-[#1B1B1B] backdrop-blur-sm z-[60] transition-opacity duration-300 ${
           isOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -422,29 +422,29 @@ const NotificationDrawer = ({ isOpen, onClose, theme }) => {
       />
       {/* Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-[85%] md:w-[400px] bg-white z-[70] shadow-2xl transform transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 h-full w-[85%] md:w-[400px] bg-[#FFF5EA] z-[70] shadow-2xl transform transition-transform duration-300 ease-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div
-          className={`p-4 border-b border-gray-100 flex justify-between items-center ${theme.gradient}`}
+          className={`p-4 border-b border-[#DCC5A8] flex justify-between items-center ${theme.gradient}`}
         >
-          <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-[#1B1B1B] flex items-center gap-2">
             <Bell size={20} className={theme.primaryText} fill="currentColor" />{" "}
             Notifications
           </h2>
           <button
             onClick={onClose}
-            className="p-2 bg-white/50 rounded-full hover:bg-white transition"
+            className="p-2 bg-[#FFF5EA] rounded-full bg-[#5F0010] transition"
           >
-            <X size={20} className="text-gray-600" />
+            <X size={20} className="text-[#1B1B1B]" />
           </button>
         </div>
         <div className="overflow-y-auto h-full pb-20 p-4 space-y-3">
           {NOTIFICATIONS.map((notif) => (
             <div
               key={notif.id}
-              className="flex gap-3 p-3 bg-gray-50/50 hover:bg-gray-50 rounded-xl border border-gray-100 transition-colors cursor-pointer group"
+              className="flex gap-3 p-3 bg-[#FFF5EA] bg-[#5F0010] rounded-xl border border-[#DCC5A8] transition-colors cursor-pointer group"
             >
               <div
                 className={`w-10 h-10 rounded-full ${notif.bg} ${notif.color} flex items-center justify-center shrink-0`}
@@ -453,19 +453,19 @@ const NotificationDrawer = ({ isOpen, onClose, theme }) => {
               </div>
               <div className="flex-1">
                 <div className="flex justify-between items-start">
-                  <h4 className="font-bold text-gray-800 text-sm group-hover:text-black">
+                  <h4 className="font-bold text-[#1B1B1B] text-sm group-text-[#5F0010]">
                     {notif.title}
                   </h4>
-                  <span className="text-[10px] text-gray-400 font-medium">
+                  <span className="text-[10px] text-[#1B1B1B] font-medium">
                     {notif.time}
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 mt-1 leading-relaxed">
+                <p className="text-xs text-[#1B1B1B] mt-1 leading-relaxed">
                   {notif.msg}
                 </p>
               </div>
               {notif.type === "order" && (
-                <div className="w-2 h-2 rounded-full bg-red-500 mt-1.5"></div>
+                <div className="w-2 h-2 rounded-full bg-[#840117] mt-1.5"></div>
               )}
             </div>
           ))}
@@ -482,116 +482,117 @@ const NotificationDrawer = ({ isOpen, onClose, theme }) => {
   );
 };
 
-// --- AD TEMPLATES ---
-const BANNER_IMAGES = [
-  {
-    desktop:
-      "https://res.cloudinary.com/duzladayx/image/upload/v1769343614/banner5_kkye4k.png",
-    mobile:
-      "https://res.cloudinary.com/duzladayx/image/upload/v1769343614/banner5_kkye4k.png",
-    categoryId: 8,
-  },
-  {
-    desktop:
-      "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80",
-    mobile:
-      "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80",
-    categoryId: 2,
-  },
-];
+// // --- AD TEMPLATES ---
+// const BANNER_IMAGES = [
+//   // {
+//   //   desktop:
+//   //     "https://res.cloudinary.com/duzladayx/image/upload/v1769343614/banner5_kkye4k.png",
+//   //   mobile:
+//   //     "https://res.cloudinary.com/duzladayx/image/upload/v1769343614/banner5_kkye4k.png",
+//   //   categoryId: 8,
+//   // },
+//   // {
+//   //   desktop:
+//   //     "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80",
+//   //   mobile:
+//   //     "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80",
+//   //   categoryId: 2,
+//   // },
+// ];
 
-const ParallaxAdBanner = ({ theme }) => {
-  const [currentImage, setCurrentImage] = useState(0);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+// const ParallaxAdBanner = ({ theme }) => {
+//   const [currentImage, setCurrentImage] = useState(0);
+//   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
-  // ✅ Detect screen resize
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+//   // ✅ Detect screen resize
+//   useEffect(() => {
+//     const handleResize = () => {
+//       setIsMobile(window.innerWidth < 768);
+//     };
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+//     window.addEventListener("resize", handleResize);
+//     return () => window.removeEventListener("resize", handleResize);
+//   }, []);
 
-  // ✅ Auto slideshow
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % BANNER_IMAGES.length);
-    }, 4000);
+//   // ✅ Auto slideshow
+//   useEffect(() => {
+//     const timer = setInterval(() => {
+//       setCurrentImage((prev) => (prev + 1) % BANNER_IMAGES.length);
+//     }, 4000);
 
-    return () => clearInterval(timer);
-  }, []);
+//     return () => clearInterval(timer);
+//   }, []);
 
-  return (
-    <div
-      className="
-        w-full
+//   return (
+//     <div
+//       className="
+//         w-full
         
-       aspect-[16/8]
-        md:aspect-[32/8]
+//        aspect-[16/8]
+//         md:aspect-[32/8]
 
-        rounded-2xl
-        overflow-hidden
-        relative
-        mb-8 md:mb-12
-        group
-        cursor-pointer
-        shadow-lg
-        bg-gray-900
-      "
-    >
-      {/* SLIDESHOW IMAGES */}
-      <div className="absolute inset-0 w-full h-full">
-        {BANNER_IMAGES.map((img, index) => (
-          <img
-            key={index}
-            src={isMobile ? img.mobile : img.desktop}
-            className={`absolute inset-0 w-full h-full object-cover
-              transition-all duration-[2000ms] ease-in-out
-              ${index === currentImage ? "opacity-60" : "opacity-0"}
-              group-hover:scale-105
-            `}
-            alt={`Banner ${index + 1}`}
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-          />
-        ))}
-      </div>
-      <div className="absolute inset-0 flex flex-col justify-center items-start p-3 md:p-12 z-10">
-        <span className="hidden md:inline-block bg-yellow-400 text-black text-xs font-black px-1 py-1 rounded mb-2 uppercase tracking-wider">
-          Market Day Special
-        </span>
+//         rounded-2xl
+//         overflow-hidden
+//         relative
+//         mb-8 md:mb-12
+//         group
+//         cursor-pointer
+//         shadow-lg
+//         bg-[#1B1B1B]
+//       "
+//     >
+//       {/* SLIDESHOW IMAGES */}
+//       {/* <div className="absolute inset-0 w-full h-full">
+//         {BANNER_IMAGES.map((img, index) => (
+//           <img
+//             key={index}
+//             src={isMobile ? img.mobile : img.desktop}
+//             className={`absolute inset-0 w-full h-full object-cover
+//               transition-all duration-[2000ms] ease-in-out
+//               ${index === currentImage ? "opacity-60" : "opacity-0"}
+//               group-hover:scale-105
+//             `}
+//             alt={`Banner ${index + 1}`}
+//             onError={(e) => {
+//               e.currentTarget.style.display = "none";
+//             }}
+//           />
+//         ))}
+//       </div>
+//       <div className="absolute inset-0 flex flex-col justify-center items-start p-3 md:p-12 z-10">
+//         <span className="hidden md:inline-block bg-[#840117] text-[#1B1B1B] text-xs font-black px-1 py-1 rounded mb-2 uppercase tracking-wider">
+//           Market Day Special
+//         </span>
 
-        <h3 className="text-2xl md:text-5xl font-black text-white mb-2 leading-none drop-shadow-lg">
-          Fresh from <br /> the Farm
-        </h3>
-        <p className="text-gray-200 text-xs md:text-base mb-6 max-w-[200px] md:max-w-md drop-shadow-md hidden md:block">
-          Get 100% organic vegetables delivered directly from local farmers.
-        </p>
-        <button
-          onClick={() => handleBannerClick(8)}
-          className="bg-white text-gray-900 text-sm md:text-base font-bold py-2 px-5 md:py-3 md:px-8 rounded-full hover:bg-gray-100 transition shadow-xl flex items-center gap-2"
-        >
-          Shop Now <ArrowRight size={14} className="md:w-4 md:h-4" />
-        </button>
-      </div>
+//         <h3 className="text-2xl md:text-5xl font-black text-[#FFFFFF] mb-2 leading-none drop-shadow-lg">
+//           Fresh from <br /> the Farm
+//         </h3>
+//         <p className="text-[#1B1B1B] text-xs md:text-base mb-6 max-w-[200px] md:max-w-md drop-shadow-md hidden md:block">
+//           Get 100% organic vegetables delivered directly from local farmers.
+//         </p>
+//         <button
+//           onClick={() => handleBannerClick(8)}
+//           className="bg-[#FFF5EA] text-[#1B1B1B] text-sm md:text-base font-bold py-2 px-5 md:py-3 md:px-8 rounded-full bg-[#5F0010] transition shadow-xl flex items-center gap-2"
+//         >
+//           Shop Now <ArrowRight size={14} className="md:w-4 md:h-4" />
+//         </button>
+//       </div>
 
-      {/* DOT INDICATORS */}
-      <div className="absolute bottom-2 md:bottom-3 left-0 right-0 flex justify-center gap-2 z-20">
-        {BANNER_IMAGES.map((_, index) => (
-          <div
-            key={index}
-            className={`h-1.5 rounded-full transition-all duration-300 shadow-sm ${
-              index === currentImage ? "w-6 bg-white" : "w-1.5 bg-white/50"
-            }`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-};
+//       {/* DOT INDICATORS */}
+//       <div className="absolute bottom-2 md:bottom-3 left-0 right-0 flex justify-center gap-2 z-20">
+//         {BANNER_IMAGES.map((_, index) => (
+//           <div
+//             key={index}
+//             className={`h-1.5 rounded-full transition-all duration-300 shadow-sm ${
+//               index === currentImage ? "w-6 bg-[#FFF5EA]" : "w-1.5 bg-[#FFF5EA]"
+//             }`}
+//           />
+//         ))}
+//       </div> */}
+//     </div>
+//   );
+// };
+
 
 const Header = ({ theme, setMenuOpen, onOpenNotifications, cartCount }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -600,74 +601,81 @@ const Header = ({ theme, setMenuOpen, onOpenNotifications, cartCount }) => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
   const navigate = useNavigate();
+
   return (
     <header
       className={`sticky top-0 z-50 w-full font-sans transition-all duration-300 ${
         isScrolled
-          ? "bg-white/80 backdrop-blur-xl shadow-md py-1"
-          : "bg-transparent py-2"
+          ? "bg-[#FFF5EA] shadow-md py-1"
+          : "bg-[#840117] py-2"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         {/* TOP ROW: Logo + Actions */}
         <div className="flex items-center justify-between gap-4 py-2">
+
           {/* Logo Section */}
           <div className="flex items-center gap-2">
-            {/* <div className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
-              <FaLeaf className="text-[#6E1423} -rotate-12" size={22} />
-            </div> */}
             <div className="flex flex-col">
-              <h1 className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
+              <h1
+                className={`text-xl md:text-2xl font-black tracking-tighter leading-none transition-colors ${
+                  isScrolled ? "text-[#840117]" : "text-[#FFFFFF]"
+                }`}
+              >
                 The Red Letter Club
               </h1>
-              {/* <span className="text-[9px] font-bold text-gray-400 tracking-widest uppercase hidden md:block">
-                Fresh & Organic
-              </span> */}
             </div>
           </div>
 
-          {/* Desktop Search (Centered) */}
+          {/* Desktop Search */}
           <div
             className="hidden md:flex flex-1 max-w-lg mx-auto relative group"
             onClick={() => navigate("/search")}
           >
             <input
               type="text"
+              readOnly
               placeholder="What are you looking for?"
-              className={`w-full bg-gray-100/50 border-2 border-transparent hover:bg-white hover:border-gray-100 focus:bg-white focus:border-${theme.primary.replace(
-                "bg-",
-                "",
-              )}/30 focus:ring-4 focus:ring-${theme.primary.replace(
-                "bg-",
-                "",
-              )}/10 text-gray-800 text-sm rounded-full py-2.5 px-5 pl-12 transition-all duration-300 outline-none`}
+              className="w-full bg-[#FFF5EA] border-2 border-[#DCC5A8] focus:border-[#840117] focus:ring-4 focus:ring-[#840117]/10 text-[#1B1B1B] placeholder:text-[#777777] text-sm rounded-full py-2.5 px-5 pl-12 transition-all duration-300 outline-none cursor-pointer"
             />
+
             <Search
               size={18}
-              className="absolute left-4 top-3 text-gray-400 group-hover:text-gray-600 transition-colors"
+              className="absolute left-4 top-3 text-[#840117] transition-colors"
             />
           </div>
 
           {/* Right Icons */}
           <div className="flex items-center gap-3 md:gap-5">
+
+            {/* Notifications */}
             <div
               onClick={onOpenNotifications}
-              className="relative cursor-pointer p-2 hover:bg-gray-100 rounded-full transition group"
-            ></div>
+              className={`relative cursor-pointer p-2 rounded-full transition-all duration-300 hover:bg-[#5F0010] ${
+                isScrolled
+                  ? "bg-[#840117] text-white"
+                  : "bg-[#FFF5EA] text-[#840117]"
+              }`}
+            >
+              {/* Keep your existing notification icon here */}
+            </div>
 
             {/* Desktop Cart */}
             <div
               onClick={() => navigate("/cart")}
-              className={`hidden md:flex items-center gap-2 px-4 py-2 rounded-full ${theme.accent} ${theme.accentText} cursor-pointer hover:shadow-lg hover:scale-105 transition-all`}
+              className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFF5EA] text-[#840117] cursor-pointer hover:bg-[#F4E0C7] hover:shadow-lg hover:scale-105 transition-all duration-300"
             >
               <div className="relative">
                 <ShoppingBasket size={18} />
+
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-white text-black text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 bg-[#840117] text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
                     {cartCount}
                   </span>
                 )}
@@ -679,33 +687,38 @@ const Header = ({ theme, setMenuOpen, onOpenNotifications, cartCount }) => {
             {/* Profile Icon */}
             <div
               onClick={() => navigate("/profile")}
-              className="hidden md:block p-2 bg-gray-100 rounded-full text-gray-600 hover:bg-gray-200 cursor-pointer transition"
+              className={`hidden md:block p-2 rounded-full cursor-pointer transition-all duration-300 hover:bg-[#5F0010] ${
+                isScrolled
+                  ? "bg-[#840117] text-white"
+                  : "bg-[#FFF5EA] text-[#840117]"
+              }`}
             >
               <User size={20} />
             </div>
           </div>
         </div>
 
-        {/* MOBILE SEARCH BAR (Floating) */}
+        {/* MOBILE SEARCH BAR */}
         <div className="md:hidden pb-3 pt-1">
-          <div className="relative shadow-lg shadow-gray-200/50 rounded-2xl">
+          <div className="relative rounded-2xl">
             <input
               readOnly
               onFocus={() => navigate("/search")}
-              placeholder="Search 'Here'..."
-              className="w-full bg-white text-sm rounded-2xl py-3 pl-11 pr-4 cursor-pointer focus:outline-none text-gray-700 placeholder-gray-400 shadow-sm border border-gray-100/50"
+              placeholder="Search here..."
+              className="w-full bg-[#FFF5EA] text-[#1B1B1B] text-sm rounded-2xl py-3 pl-11 pr-4 cursor-pointer focus:outline-none placeholder:text-[#777777] shadow-sm border border-[#DCC5A8] focus:border-[#840117]"
             />
-            <div
-              className={`absolute left-3 top-2.5 p-1 rounded-lg ${theme.accent} ${theme.primaryText}`}
-            >
+
+            <div className="absolute left-3 top-2.5 p-1 rounded-lg bg-[#840117] text-white">
               <Search size={14} strokeWidth={3} />
             </div>
           </div>
         </div>
+
       </div>
     </header>
   );
 };
+
 
 const BottomNav = ({ theme, cartCount }) => {
   const [active, setActive] = useState("home");
@@ -728,7 +741,7 @@ const BottomNav = ({ theme, cartCount }) => {
   return (
     <div className="fixed bottom-6 inset-x-0 mx-auto w-[90%] md:hidden z-50">
       {/* UPDATED: Solid background (no blur), thicker border, shadow for "Bold" look */}
-      <div className="bg-white border-2 border-gray-100 shadow-2xl shadow-gray-300 rounded-2xl flex justify-between items-center px-4 py-4">
+      <div className="bg-[#FFF5EA] border-2 border-[#DCC5A8] shadow-2xl shadow-[#DCC5A8] rounded-2xl flex justify-between items-center px-4 py-4">
         {navItems.map((item) => {
           const isActive = active === item.id;
           if (item.special) {
@@ -739,7 +752,7 @@ const BottomNav = ({ theme, cartCount }) => {
                   setActive(item.id);
                   navigate(item.route);
                 }}
-                className={`relative -top-10 ${theme.primary} text-white p-4 rounded-full shadow-lg hover:scale-105 transition-transform border-4 border-white`}
+                className={`relative -top-10 ${theme.primary} text-[#FFFFFF] p-4 rounded-full shadow-lg hover:scale-105 transition-transform border-4 border-[#DCC5A8]`}
               >
                 <item.icon size={28} />
 
@@ -749,8 +762,8 @@ const BottomNav = ({ theme, cartCount }) => {
     absolute -top-1 -right-1
     min-w-[20px] h-5
     px-1
-    bg-red-600
-    text-white
+    bg-[#840117]
+    text-[#FFFFFF]
     text-xs
     font-black
     rounded-full
@@ -772,7 +785,7 @@ const BottomNav = ({ theme, cartCount }) => {
                 navigate(item.route);
               }}
               className={`flex flex-col items-center justify-center w-12 gap-1 transition-all ${
-                isActive ? theme.primaryText : "text-gray-400"
+                isActive ? theme.primaryText : "text-[#1B1B1B]"
               }`}
             >
               {/* UPDATED: Thicker icons (strokeWidth) */}
@@ -795,7 +808,7 @@ const ProductSkeleton = ({ count = 5 }) => (
     {[...Array(count)].map((_, i) => (
       <div
         key={i}
-        className="min-w-[160px] h-44 bg-gray-200 rounded-xl animate-pulse"
+        className="min-w-[160px] h-44 bg-[#DCC5A8] rounded-xl animate-pulse"
       />
     ))}
   </div>
@@ -1151,7 +1164,7 @@ const MainContent = () => {
                 <div
                   key={i}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === slideIndex ? "w-6 bg-white" : "w-1.5 bg-white/50"
+                    i === slideIndex ? "w-6 bg-[#FFF5EA]" : "w-1.5 bg-[#FFF5EA]"
                   }`}
                 />
               ))}
@@ -1164,13 +1177,13 @@ const MainContent = () => {
         <div className="mb-8">
           {/* Section Header (NOT scrollable) */}
           <div className="flex items-center justify-between mb-4 px-1">
-            <h3 className="text-lg md:text-xl font-bold text-gray-800">
+            <h3 className="text-lg md:text-xl font-bold text-[#1B1B1B]">
               Categories
             </h3>
 
             <button
               onClick={() => navigate("/groceries")}
-              className={`text-sm font-semibold ${theme.primaryText} hover:underline flex items-center gap-1`}
+              className={`text-sm font-semibold text-[#1B1B1B] hover:underline flex items-center gap-1`}
             >
               See all <ChevronDown className="-rotate-90" size={14} />
             </button>
@@ -1193,9 +1206,9 @@ const MainContent = () => {
             w-20 h-20
             rounded-full
             overflow-hidden
-            bg-white
+            bg-[#FFF5EA]
             shadow-sm
-            ring-1 ring-gray-100
+            ring-1 ring-[#DCC5A8]
             transition-all duration-300
             group-hover:shadow-md
             group-hover:-translate-y-1
@@ -1217,12 +1230,12 @@ const MainContent = () => {
                 </div>
 
                 {/* Text */}
-                <p className="mt-2 text-xs font-semibold text-gray-800 leading-tight">
+                <p className="mt-2 text-xs font-semibold text-[#1B1B1B] leading-tight">
                   {cat.title}
                 </p>
 
                 {cat.subtitle && (
-                  <span className="text-[11px] text-gray-500">
+                  <span className="text-[11px] text-[#1B1B1B]">
                     {cat.subtitle}
                   </span>
                 )}
@@ -1234,15 +1247,15 @@ const MainContent = () => {
         {/* --- 3. SUPER DISCOUNT ROW (New) --- */}
         {Loading && (
           <div className="mb-12">
-            <div className="flex items-center justify-between mb-4 bg-red-50 p-3 rounded-xl border border-red-100">
-              <h3 className="text-xl font-black text-red-600">SUPER DEALS</h3>
+            <div className="flex items-center justify-between mb-4 bg-[#F4E0C7] p-3 rounded-xl border border-[#DCC5A8]">
+              <h3 className="text-xl font-black text-[#1B1B1B]">SUPER DEALS</h3>
             </div>
 
             <div className="flex gap-4 overflow-x-auto pb-6">
               {[...Array(5)].map((_, i) => (
                 <div
                   key={i}
-                  className="min-w-[160px] h-44 bg-gray-200 rounded-xl animate-pulse"
+                  className="min-w-[160px] h-44 bg-[#DCC5A8] rounded-xl animate-pulse"
                 />
               ))}
             </div>
@@ -1250,7 +1263,7 @@ const MainContent = () => {
         )}
 
         {/* --- 4. AD BANNER 1 (New) --- */}
-        <ParallaxAdBanner theme={theme} />
+        {/* <ParallaxAdBanner theme={theme} /> */}
         {!Loading && SUPER_DEALS_DATA?.length > 0 && (
           <div className="mb-10">
             <SectionHeader title="Super Deals 🔥" theme={theme} />
@@ -1315,59 +1328,52 @@ const MainContent = () => {
         )}
 
         {/* --- 7. WINTER FEST ESSENTIALS (Merged Grid) --- */}
-        <div className="mb-12">
-          {/* Header */}
-          <div className="flex justify-between items-end px-1 mb-4">
-            <h3 className="text-lg md:text-xl font-bold text-gray-800 flex items-center gap-2">
-              <ThemeIcon className={theme.primaryText} size={20} />
-              {theme.name} Essentials
-            </h3>
-          </div>
+       <div className="mb-12">
 
-          {/* Unified Grid Layout */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {/* 1. SPOTLIGHT (Large Left) - Full Image */}
-            <div
-              className={`col-span-2 row-span-2 rounded-2xl relative overflow-hidden group cursor-pointer border border-gray-100 shadow-sm hover:shadow-md transition-all h-64 md:h-auto`}
-            >
-              <img
-                onClick={() => handleBannerClick(10)}
-                src="https://res.cloudinary.com/duzladayx/image/upload/v1769347659/banner_6_uhhblj.png"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                alt="immunity"
-              />
-            </div>
+  {/* Header */}
+ 
+<div className="flex justify-between items-end px-1 mb-5">
+  <div>
+    <h3 className="text-xl md:text-2xl font-extrabold text-[#840117] flex items-center gap-2">
+      <ThemeIcon className="text-[#840117] w-5 h-5" />
+      Discover the Artistry
+    </h3>
 
-            {/* 2. FRESH JUICES (Small Top) - Full Image */}
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden group h-32 md:h-40 cursor-pointer hover:-translate-y-1 transition-transform">
-              <img
-                onClick={() => handleBannerClick(9)}
-                src="https://res.cloudinary.com/duzladayx/image/upload/v1769349038/banner8_aqhjpq.png"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                alt="juice"
-              />
-            </div>
+    
+  </div>
+</div>
 
-            {/* 3. DAIRY (Small Top) - Full Image */}
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden group h-32 md:h-40 cursor-pointer hover:-translate-y-1 transition-transform">
-              <img
-                onClick={() => handleBannerClick(14)}
-                src="https://res.cloudinary.com/duzladayx/image/upload/v1769349416/banner7_nxhmmw.png"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                alt="dairy"
-              />
-            </div>
 
-            {/* 5. BREAKFAST SPECIAL (Bottom Left) - Full Image */}
-            <div className="col-span-2 md:col-span-2 bg-[#FFF8E7] rounded-2xl relative overflow-hidden h-48 md:h-52 cursor-pointer hover:shadow-md transition-all group">
-              <img
-                src="https://res.cloudinary.com/duzladayx/image/upload/v1769349969/banner9_pwmw3v.png"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                alt="breakfast"
-              />
-            </div>
-          </div>
-        </div>
+  {/* TWO EQUAL PANELS */}
+  <div className="grid grid-cols-2 gap-3 md:gap-5">
+
+    {/* LEFT PANEL */}
+    <div
+      onClick={() => handleBannerClick(10)}
+      className="relative w-full h-50 sm:h-52 md:h-92 rounded-2xl overflow-hidden cursor-pointer group border border-[#DCC5A8] shadow-sm hover:shadow-lg transition-all"
+    >
+      <img
+        src="adban1.png"
+        alt="Immunity"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    </div>
+
+    {/* RIGHT PANEL */}
+    <div
+      onClick={() => handleBannerClick(9)}
+      className="relative w-full h-50 sm:h-52 md:h-92 rounded-2xl overflow-hidden cursor-pointer group border border-[#DCC5A8] shadow-sm hover:shadow-lg transition-all"
+    >
+      <img
+        src="adban2.png"
+        alt="Fresh Juices"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    </div>
+
+  </div>
+
+</div>
         {/* --- 10. PRODUCT FEED --- */}
         <div className="mb-20">
           <SectionHeader title="Recommended For You" theme={theme} />
@@ -1376,7 +1382,7 @@ const MainContent = () => {
               ? [...Array(10)].map((_, i) => (
                   <div
                     key={i}
-                    className="h-56 bg-gray-200 rounded-xl animate-pulse"
+                    className="h-56 bg-[#DCC5A8] rounded-xl animate-pulse"
                   />
                 ))
               : FEED_PRODUCTS.map((prod, idx) => (

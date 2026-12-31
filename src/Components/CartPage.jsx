@@ -791,27 +791,27 @@ console.log("FULL CART DATA:", cart);
       className={`min-h-screen font-sans ${theme.gradient} transition-colors duration-500`}
     >
       {pageLoading && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-white">
-          <div className="w-12 h-12 border-4 border-gray-300 border-t-transparent rounded-full animate-spin" />
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#FFF5EA]">
+          <div className="w-12 h-12 border-4 border-[#DCC5A8] border-t-transparent rounded-full animate-spin" />
         </div>
       )}
 
       {/* HEADER */}
-      <div className="bg-white sticky top-0 z-20 shadow-sm">
+      <div className="bg-[#FFF5EA] sticky top-0 z-20 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 md:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-4">
               <ArrowLeft
                 onClick={() => navigate(-1)}
-                className="w-6 h-6 text-slate-700 cursor-pointer"
+                className="w-6 h-6 text-[#1B1B1B] cursor-pointer"
               />
               <div>
-                <h1 className="font-bold text-lg text-slate-800 leading-tight">
+                <h1 className="font-bold text-lg text-[#1B1B1B] leading-tight">
                   Checkout
                 </h1>
 
                 <div
-                  className="flex items-center gap-1 text-xs text-slate-500 hidden md:flex cursor-pointer hover:text-slate-700"
+                  className="flex items-center gap-1 text-xs text-[#1B1B1B] hidden md:flex cursor-pointer text-[#5F0010]"
                   onClick={() => setShowAddressModal(true)}
                 >
                   {selectedAddress && (
@@ -849,7 +849,7 @@ console.log("FULL CART DATA:", cart);
         </div>
 
         <div
-          className="md:hidden px-4 pb-2 text-xs text-slate-500 flex items-center gap-1 cursor-pointer"
+          className="md:hidden px-4 pb-2 text-xs text-[#1B1B1B] flex items-center gap-1 cursor-pointer"
           onClick={() => setShowAddressModal(true)}
         >
           {selectedAddress && (
@@ -872,15 +872,15 @@ console.log("FULL CART DATA:", cart);
         {/* LEFT COLUMN */}
         <div className="lg:col-span-2 space-y-4 md:space-y-6">
           {/* ADDRESS CARD */}
-          <div className="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100">
+          <div className="bg-[#FFF5EA] p-4 md:p-6 rounded-2xl shadow-sm border border-[#DCC5A8]">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-slate-700 text-lg flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-slate-400" />
+              <h3 className="font-bold text-[#1B1B1B] text-lg flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-[#1B1B1B]" />
                 Delivery Address
               </h3>
               <button
                 onClick={() => setShowAddressModal(true)}
-                className={`text-xs font-bold ${theme.primaryText} uppercase hover:underline`}
+                className={`text-xs font-bold text-[#1B1B1B] uppercase hover:underline`}
               >
                 Change
               </button>
@@ -900,11 +900,11 @@ console.log("FULL CART DATA:", cart);
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-slate-800">
+                    <h4 className="font-bold text-[#1B1B1B]">
                       {selectedAddress.address_type}
                     </h4>
 
-                    <p className="text-sm text-slate-500 mt-1 leading-relaxed">
+                    <p className="text-sm text-[#1B1B1B] mt-1 leading-relaxed">
                       {selectedAddress.full_address}
                     </p>
                   </div>
@@ -914,12 +914,12 @@ console.log("FULL CART DATA:", cart);
           </div>
 
           {/* --- COUPON SECTION --- */}
-          <div className="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100">
+          <div className="bg-[#FFF5EA] p-4 md:p-6 rounded-2xl shadow-sm border border-[#DCC5A8]">
             <div className="flex items-center gap-3 mb-4">
-              <div className="bg-orange-50 p-2 rounded-lg">
-                <TicketPercent className="w-5 h-5 text-orange-500" />
+              <div className="bg-[#F4E0C7] p-2 rounded-lg">
+                <TicketPercent className="w-5 h-5 text-[#1B1B1B]" />
               </div>
-              <h3 className="font-bold text-slate-700 text-lg">
+              <h3 className="font-bold text-[#1B1B1B] text-lg">
                 Offers & Benefits
               </h3>
             </div>
@@ -928,21 +928,21 @@ console.log("FULL CART DATA:", cart);
               // 1. NO COUPON SELECTED STATE
               <div
                 onClick={() => setShowCouponModal(true)}
-                className="border border-dashed border-slate-300 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 hover:border-slate-400 transition-all group"
+                className="border border-dashed border-[#DCC5A8] rounded-xl p-4 flex items-center justify-between cursor-pointer bg-[#5F0010] border-[#5F0010] transition-all group"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-white group-hover:shadow-sm transition-all">
-                    <Tag className="w-5 h-5 text-slate-500" />
+                  <div className="w-10 h-10 rounded-full bg-[#F4E0C7] flex items-center justify-center group-bg-[#5F0010] group-hover:shadow-sm transition-all">
+                    <Tag className="w-5 h-5 text-[#1B1B1B]" />
                   </div>
                   <div>
-                    <p className="font-bold text-slate-800">Apply Coupon</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="font-bold text-[#ffffff]">Apply Coupon</p>
+                    <p className="text-xs text-[#ffffff]">
                       Save more with exclusive codes
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 text-slate-400">
-                  <span className="text-xs font-bold uppercase hidden md:inline-block group-hover:text-slate-600">
+                <div className="flex items-center gap-2 text-[#ffffff]">
+                  <span className="text-xs font-bold uppercase hidden md:inline-block group-text-[#5F0010]">
                     Select
                   </span>
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -952,24 +952,24 @@ console.log("FULL CART DATA:", cart);
               // 2. COUPON APPLIED STATE
               <div
                 onClick={() => setShowCouponModal(true)} // Clicking opens modal to switch
-                className="bg-green-50 border border-green-200 p-4 rounded-xl flex items-center justify-between cursor-pointer hover:bg-green-100/50 transition"
+                className="bg-[#F4E0C7] border border-[#DCC5A8] p-4 rounded-xl flex items-center justify-between cursor-pointer bg-[#5F0010] transition"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-5 h-5 text-white" />
+                  <div className="w-10 h-10 rounded-full bg-[#840117] flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-5 h-5 text-[#FFFFFF]" />
                   </div>
                   <div>
-                    <p className="font-bold text-green-800 text-sm">
+                    <p className="font-bold text-[#1B1B1B] text-sm">
                       '{appliedCoupon.code}' Applied
                     </p>
-                    <p className="text-xs text-green-700">
+                    <p className="text-xs text-[#1B1B1B]">
                       Code applied successfully
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={handleRemoveCoupon}
-                  className="font-bold text-xs text-red-500 bg-white px-3 py-1.5 rounded-lg border border-red-100 shadow-sm hover:bg-red-50"
+                  className="font-bold text-xs text-[#1B1B1B] bg-[#FFF5EA] px-3 py-1.5 rounded-lg border border-[#DCC5A8] shadow-sm bg-[#5F0010]"
                 >
                   REMOVE
                 </button>
@@ -978,9 +978,9 @@ console.log("FULL CART DATA:", cart);
           </div>
 
           {/* DELIVERY PREFERENCE */}
-          {/* <div className="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100">
+          {/* <div className="bg-[#FFF5EA] p-4 md:p-6 rounded-2xl shadow-sm border border-[#DCC5A8]">
             <div className="flex justify-between items-end mb-4">
-              <h3 className="font-bold text-slate-700 text-lg">
+              <h3 className="font-bold text-[#1B1B1B] text-lg">
                 Delivery Preference
               </h3>
              
@@ -988,14 +988,14 @@ console.log("FULL CART DATA:", cart);
 
             <div
               onClick={() => setShowSlotModal(true)}
-              className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-between items-center cursor-pointer hover:border-slate-300 transition group"
+              className="bg-[#FFF5EA] border border-[#DCC5A8] rounded-xl p-4 flex justify-between items-center cursor-pointer border-[#5F0010] transition group"
             >
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-white rounded-lg shadow-sm group-hover:shadow-md transition">
+                <div className="p-2 bg-[#FFF5EA] rounded-lg shadow-sm group-hover:shadow-md transition">
                   <theme.icon className={`w-5 h-5 ${theme.primaryText}`} />
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500 font-semibold uppercase">
+                  <p className="text-xs text-[#1B1B1B] font-semibold uppercase">
                     Scheduled For
                   </p>
                   <p className={`text-sm font-bold ${theme.primaryText}`}>
@@ -1003,16 +1003,16 @@ console.log("FULL CART DATA:", cart);
                   </p>
                 </div>
               </div>
-              <ChevronDown className="w-5 h-5 text-slate-400 group-hover:text-slate-600" />
+              <ChevronDown className="w-5 h-5 text-[#1B1B1B] group-text-[#5F0010]" />
             </div>
 
           
           </div> */}
 
           {/* CART ITEMS */}
-          <div className="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100">
+          <div className="bg-[#FFF5EA] p-4 md:p-6 rounded-2xl shadow-sm border border-[#DCC5A8]">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-slate-700 text-lg">Your Items</h3>
+              <h3 className="font-bold text-[#1B1B1B] text-lg">Your Items</h3>
 
               <button
                 disabled={clearLoading}
@@ -1020,8 +1020,8 @@ console.log("FULL CART DATA:", cart);
                 className={`px-4 py-2 border rounded-lg text-sm font-bold transition
     ${
       clearLoading
-        ? "bg-gray-200 text-gray-500 cursor-not-allowed border-gray-200"
-        : "text-red-500 border-red-400 hover:bg-red-50"
+        ? "bg-[#DCC5A8] text-[#1B1B1B] cursor-not-allowed border-[#DCC5A8]"
+        : "text-[#ffffff] border-[#DCC5A8] bg-[#5F0010]"
     }
   `}
               >
@@ -1030,7 +1030,7 @@ console.log("FULL CART DATA:", cart);
             </div>
 
             {cart.length === 0 && (
-              <p className="text-sm text-slate-500">Your cart is empty.</p>
+              <p className="text-sm text-[#1B1B1B]">Your cart is empty.</p>
             )}
 
             <div className="space-y-4">
@@ -1041,30 +1041,30 @@ console.log("FULL CART DATA:", cart);
                 return (
                   <div
                     key={item.cart_id}
-                    className="flex gap-4 items-start border-b border-slate-100 pb-4 last:border-b-0 last:pb-0 relative"
+                    className="flex gap-4 items-start border-b border-[#DCC5A8] pb-4 last:border-b-0 last:pb-0 relative"
                   >
                     <img
                       src={item.image_url}
                       alt={item.product_name}
-                      className="w-20 h-20 rounded-xl object-cover bg-slate-100"
+                      className="w-20 h-20 rounded-xl object-contain bg-[#FFF5EA]"
                     />
 
                     <div className="flex-1">
                       {/* TOP ROW */}
                       <div className="flex justify-between items-start">
                         <div>
-                          <p className="font-semibold text-slate-800">
+                          <p className="font-semibold text-[#1B1B1B]">
                             {item.product_name}
                           </p>
 
                           {item.weight && (
-                            <p className="text-xs text-slate-500 mt-1">
+                            <p className="text-xs text-[#1B1B1B] mt-1">
                               {item.weight}
                             </p>
                           )}
                         </div>
 
-                        <p className="font-bold text-slate-800">
+                        <p className="font-bold text-[#1B1B1B]">
                           ₹{item.price * item.quantity}
                         </p>
                       </div>
@@ -1073,14 +1073,14 @@ console.log("FULL CART DATA:", cart);
                       <div className="flex justify-between items-center mt-3">
                         {/* QTY BUTTON */}
                         <div
-                          className={`flex items-center rounded-lg ${theme.primary} text-white font-bold h-8 shadow-md`}
+                          className={`flex items-center rounded-lg ${theme.primary} text-[#FFFFFF] font-bold h-8 shadow-md`}
                         >
                           <button
                             disabled={loading}
                             onClick={() =>
                               updateQty(item.cart_id, item.quantity - 1)
                             }
-                            className={`px-3 h-full hover:bg-black/10 transition ${
+                            className={`px-3 h-full bg-[#5F0010] transition ${
                               loading ? "opacity-60 cursor-not-allowed" : ""
                             }`}
                           >
@@ -1096,7 +1096,7 @@ console.log("FULL CART DATA:", cart);
                             onClick={() =>
                               updateQty(item.cart_id, item.quantity + 1)
                             }
-                            className={`px-3 h-full hover:bg-black/10 transition ${
+                            className={`px-3 h-full bg-[#5F0010] transition ${
                               loading ? "opacity-60 cursor-not-allowed" : ""
                             }`}
                           >
@@ -1108,13 +1108,13 @@ console.log("FULL CART DATA:", cart);
                         <button
                           disabled={loading}
                           onClick={() => handleDeleteItem(item.cart_id)}
-                          className={`w-9 h-9 flex items-center justify-center rounded-full bg-red-50 hover:bg-red-100 text-red-600 shadow-sm transition ${
+                          className={`w-9 h-9 flex items-center justify-center rounded-full bg-[#F4E0C7] bg-[#5F0010] text-[#1B1B1B] shadow-sm transition ${
                             loading ? "opacity-60 cursor-not-allowed" : ""
                           }`}
                           title="Remove item"
                         >
                           {loading ? (
-                            <div className="w-4 h-4 border-2 border-red-400 border-t-transparent rounded-full animate-spin" />
+                            <div className="w-4 h-4 border-2 border-[#DCC5A8] border-t-transparent rounded-full animate-spin" />
                           ) : (
                             <X className="w-4 h-4" />
                           )}
@@ -1130,17 +1130,17 @@ console.log("FULL CART DATA:", cart);
           {/* BESTSELLERS SECTION */}
           {/* <div className="mt-8">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-lg text-slate-800">Before you checkout</h3>
+              <h3 className="font-bold text-lg text-[#1B1B1B]">Before you checkout</h3>
             </div>
 
             <div className="flex md:grid md:grid-cols-4 overflow-x-auto md:overflow-visible gap-4 pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-hide">
               {bestsellers.map((item, idx) => (
                 <div
                   key={idx}
-                  className="min-w-[150px] bg-white rounded-xl border border-slate-100 shadow-sm p-3 relative flex-shrink-0 group hover:shadow-md transition"
+                  className="min-w-[150px] bg-[#FFF5EA] rounded-xl border border-[#DCC5A8] shadow-sm p-3 relative flex-shrink-0 group hover:shadow-md transition"
                 >
                   <span
-                    className={`absolute top-0 left-0 ${theme.primary} text-white text-[10px] font-bold px-2 py-1 rounded-tl-xl rounded-br-xl shadow-sm`}
+                    className={`absolute top-0 left-0 ${theme.primary} text-[#FFFFFF] text-[10px] font-bold px-2 py-1 rounded-tl-xl rounded-br-xl shadow-sm`}
                   >
                     {item.discount}
                   </span>
@@ -1151,14 +1151,14 @@ console.log("FULL CART DATA:", cart);
                       className="h-24 object-contain group-hover:scale-105 transition duration-300"
                     />
                   </div>
-                  <p className="font-bold text-xs text-slate-700 mb-1 line-clamp-2 h-8">
+                  <p className="font-bold text-xs text-[#1B1B1B] mb-1 line-clamp-2 h-8">
                     {item.name}
                   </p>
-                  <p className="text-[11px] text-slate-400">{item.weight}</p>
+                  <p className="text-[11px] text-[#1B1B1B]">{item.weight}</p>
                   <div className="flex items-center justify-between mt-2">
                     <div>
                       <p className="font-bold text-sm">₹{item.price}</p>
-                      <p className="text-[10px] text-slate-400 line-through">
+                      <p className="text-[10px] text-[#1B1B1B] line-through">
                         ₹{item.oldPrice}
                       </p>
                     </div>
@@ -1178,13 +1178,13 @@ console.log("FULL CART DATA:", cart);
         <div className="lg:col-span-1">
           <div className="sticky top-24 space-y-6">
             {/* BILL CARD */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <div className="bg-[#FFF5EA] p-6 rounded-2xl shadow-sm border border-[#DCC5A8]">
               {deliveryFee !== 0 && (
-                <div className="bg-white p-4  border-slate-100 mt-2">
+                <div className="bg-[#FFF5EA] p-4  border-[#DCC5A8] mt-2">
                   <p
                     className="text-center text-sm font-extrabold
-      bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600
-      bg-clip-text text-transparent
+      bg-gradient-to-r from-[#840117] via-[#F4E0C7] to-[#5F0010]
+      bg-clip-text text-[#1B1B1B]
       animate-pulse"
                   >
                     ✨ FREE Delivery above ₹150 ✨
@@ -1192,48 +1192,48 @@ console.log("FULL CART DATA:", cart);
                 </div>
               )}
 
-              <h4 className="font-bold text-slate-800 text-lg mb-4">
+              <h4 className="font-bold text-[#1B1B1B] text-lg mb-4">
                 Bill Details
               </h4>
               <div className="space-y-3">
-                <div className="flex justify-between text-sm text-slate-600">
+                <div className="flex justify-between text-sm text-[#1B1B1B]">
                   <span>Item Total</span>
                   <span>₹{itemTotal}</span>
                 </div>
-                <div className="flex justify-between text-sm text-slate-600">
+                <div className="flex justify-between text-sm text-[#1B1B1B]">
                   <span>Handling Fee</span>
                   <span>₹{handlingFee}</span>
                 </div>
-                <div className="flex justify-between text-sm text-slate-600">
+                <div className="flex justify-between text-sm text-[#1B1B1B]">
                   <span>Delivery Fee</span>
-                  <span className={`${theme.primaryText} font-semibold`}>
+                  <span className={`text-[#1B1B1B] font-semibold`}>
                     {deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}
                   </span>
                 </div>
 
                 {/* COUPON ROW (VISUAL ONLY) */}
                 {appliedCoupon && (
-                  <div className="flex justify-between text-sm text-green-600 bg-green-50 p-2 rounded-lg">
+                  <div className="flex justify-between text-sm text-[#1B1B1B] bg-[#F4E0C7] p-2 rounded-lg">
                     <span>{appliedCoupon.code}</span>
                     <span>-₹{appliedCoupon.discount}</span>
                   </div>
                 )}
               </div>
-              <div className="h-px bg-slate-100 my-4" />
-              <div className="flex justify-between text-lg font-bold text-slate-800">
+              <div className="h-px bg-[#F4E0C7] my-4" />
+              <div className="flex justify-between text-lg font-bold text-[#1B1B1B]">
                 <span>To Pay</span>
                 <span>₹{toPay}</span>
               </div>
             </div>
 
             {/* DESKTOP PAYMENT + CTA */}
-            <div className="hidden lg:block bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+            <div className="hidden lg:block bg-[#FFF5EA] p-6 rounded-2xl shadow-sm border border-[#DCC5A8] space-y-4">
               <div
                 onClick={() => canPlaceOrder && setShowPaymentModal(true)}
                 className={`flex items-center justify-between p-3 border rounded-xl transition ${
                   canPlaceOrder
-                    ? "border-slate-200 cursor-pointer hover:bg-slate-50"
-                    : "border-slate-100 bg-slate-50 cursor-not-allowed opacity-60"
+                    ? "border-[#DCC5A8] cursor-pointer bg-[#5F0010]"
+                    : "border-[#DCC5A8] bg-[#FFF5EA] cursor-not-allowed opacity-60"
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -1243,16 +1243,16 @@ console.log("FULL CART DATA:", cart);
                     />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400 uppercase font-bold">
+                    <p className="text-xs text-[#ffffff] uppercase font-bold">
                       Payment Method
                     </p>
-                    <p className="text-sm font-bold text-slate-700">
+                    <p className="text-sm font-bold text-[#ffffff]">
                       {selectedPayment.name}
                     </p>
                   </div>
                 </div>
                 {canPlaceOrder && (
-                  <ChevronDown className="w-4 h-4 text-slate-400" />
+                  <ChevronDown className="w-4 h-4 text-[#ffffff]" />
                 )}
               </div>
 
@@ -1262,8 +1262,8 @@ console.log("FULL CART DATA:", cart);
   className={`w-full py-4 rounded-xl font-bold text-lg shadow-lg flex items-center justify-center gap-2 transition-all
     ${
       canPlaceOrder && !orderLoading
-        ? `${theme.primary} text-white hover:brightness-110 active:scale-95`
-        : "bg-slate-300 text-slate-500 cursor-not-allowed"
+        ? `${theme.primary} text-[#FFFFFF] hover:brightness-110 active:scale-95`
+        : "bg-[#DCC5A8] text-[#1B1B1B] cursor-not-allowed"
     }`}
 >
   {orderLoading ? "Placing Order..." : canPlaceOrder ? "Place Order" : `Add ₹${amountNeeded} more`}
@@ -1275,9 +1275,9 @@ console.log("FULL CART DATA:", cart);
       </div>
 
       {/* MOBILE STICKY FOOTER */}
-      <div className="lg:hidden fixed bottom-0 w-full bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.08)] p-4 border-t border-slate-100 z-30 pb- safe-area-bottom">
+      <div className="lg:hidden fixed bottom-0 w-full bg-[#FFF5EA] shadow-[0_-4px_20px_rgba(132, 1, 23,0.08)] p-4 border-t border-[#DCC5A8] z-30 pb- safe-area-bottom">
         {!canPlaceOrder && (
-          <div className="mb-3 bg-red-50 text-red-600 p-2 rounded-lg text-xs flex items-center justify-center gap-2 text-center">
+          <div className="mb-3 bg-[#F4E0C7] text-[#1B1B1B] p-2 rounded-lg text-xs flex items-center justify-center gap-2 text-center">
             <AlertCircle className="w-3 h-3" />
             <span>
               Add items worth <strong>₹{amountNeeded}</strong> to checkout
@@ -1292,13 +1292,13 @@ console.log("FULL CART DATA:", cart);
             }`}
             onClick={() => canPlaceOrder && setShowPaymentModal(true)}
           >
-            <div className="flex items-center gap-1 text-[10px] font-bold text-slate-500 uppercase">
+            <div className="flex items-center gap-1 text-[10px] font-bold text-[#1B1B1B] uppercase">
               <span className={theme.primaryText}>Method</span>
               <ChevronDown className="w-3 h-3" />
             </div>
             <div className="flex items-center gap-2 mt-1">
-              <selectedPayment.icon className="w-5 h-5 text-slate-700" />
-              <span className="font-bold text-slate-800 text-sm truncate">
+              <selectedPayment.icon className="w-5 h-5 text-[#1B1B1B]" />
+              <span className="font-bold text-[#1B1B1B] text-sm truncate">
                 {selectedPayment.name}
               </span>
             </div>
@@ -1309,8 +1309,8 @@ console.log("FULL CART DATA:", cart);
             disabled={!canPlaceOrder  || orderLoading } 
             className={`flex-1 rounded-xl py-3 px-4 flex justify-between items-center shadow-lg transition-transform ${
               canPlaceOrder
-                ? `${theme.primary} text-white active:scale-95`
-                : "bg-slate-300 text-slate-500 cursor-not-allowed shadow-none"
+                ? `${theme.primary} text-[#FFFFFF] active:scale-95`
+                : "bg-[#DCC5A8] text-[#1B1B1B] cursor-not-allowed shadow-none"
             }`}
           >
             <div className="text-left leading-none">
@@ -1331,23 +1331,23 @@ console.log("FULL CART DATA:", cart);
 
       {/* COUPON SELECTION MODAL (UPDATED - No Manual Input) */}
       {showCouponModal && (
-        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 p-0 md:p-6">
-          <div className="bg-slate-50 w-full md:max-w-md rounded-t-3xl md:rounded-3xl h-[85vh] md:h-[700px] flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-300 md:shadow-2xl">
+        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-[#1B1B1B] backdrop-blur-sm animate-in fade-in duration-200 p-0 md:p-6">
+          <div className="bg-[#FFF5EA] w-full md:max-w-md rounded-t-3xl md:rounded-3xl h-[85vh] md:h-[700px] flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-300 md:shadow-2xl">
             {/* Modal Header */}
-            <div className="bg-white px-5 py-4 flex items-center justify-between border-b border-slate-100 shadow-sm z-10">
-              <h2 className="text-lg font-bold text-slate-800">Apply Coupon</h2>
+            <div className="bg-[#FFF5EA] px-5 py-4 flex items-center justify-between border-b border-[#DCC5A8] shadow-sm z-10">
+              <h2 className="text-lg font-bold text-[#1B1B1B]">Apply Coupon</h2>
               <button
                 onClick={() => setShowCouponModal(false)}
-                className="p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition"
+                className="p-2 bg-[#F4E0C7] rounded-full bg-[#5F0010] transition"
               >
-                <X className="w-5 h-5 text-slate-600" />
+                <X className="w-5 h-5 text-[#1B1B1B]" />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-5 space-y-6">
               {/* Coupon List (MOCK DATA VISIBLE) */}
               <div>
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">
+                <p className="text-xs font-bold text-[#1B1B1B] uppercase tracking-wider mb-4">
                   Available Offers
                 </p>
                 <div className="space-y-4">
@@ -1359,31 +1359,31 @@ console.log("FULL CART DATA:", cart);
                     return (
                       <div
                         key={coupon.coupon_id}
-                        className={`relative bg-white rounded-xl border p-4 transition-all
+                        className={`relative bg-[#FFF5EA] rounded-xl border p-4 transition-all
       ${
         isApplied
-          ? "border-green-500 ring-1 ring-green-500"
-          : "border-slate-200"
+          ? "border-[#DCC5A8] ring-1 ring-[#DCC5A8]"
+          : "border-[#DCC5A8]"
       }`}
                       >
                         {/* LEFT BORDER */}
                         <div
                           className={`absolute top-0 left-0 h-full w-1 rounded-l-xl 
-        ${isApplied ? "bg-green-500" : "bg-slate-300"}`}
+        ${isApplied ? "bg-[#840117]" : "bg-[#DCC5A8]"}`}
                         />
 
                         <div className="flex justify-between items-start pl-3">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="px-2 py-1 text-xs font-bold bg-slate-100 rounded">
+                              <span className="px-2 py-1 text-xs font-bold bg-[#F4E0C7] rounded">
                                 {coupon.coupon_code}
                               </span>
                               <span
                                 className={`text-[10px] px-2 py-0.5 rounded-full font-semibold
     ${
       coupon.discount_type === "PERCENT"
-        ? "bg-blue-100 text-blue-700"
-        : "bg-purple-100 text-purple-700"
+        ? "bg-[#840117] text-[#1B1B1B]"
+        : "bg-[#840117] text-[#1B1B1B]"
     }
   `}
                               >
@@ -1393,38 +1393,38 @@ console.log("FULL CART DATA:", cart);
                               </span>
 
                               {isApplied && (
-                                <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+                                <span className="text-[10px] bg-[#840117] text-[#1B1B1B] px-2 py-0.5 rounded-full">
                                   APPLIED
                                 </span>
                               )}
 
                               {coupon.is_used && (
-                                <span className="text-[10px] bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">
+                                <span className="text-[10px] bg-[#DCC5A8] text-[#1B1B1B] px-2 py-0.5 rounded-full">
                                   USED
                                 </span>
                               )}
                             </div>
 
-                            <p className="text-sm text-slate-600">
+                            <p className="text-sm text-[#1B1B1B]">
                               {coupon.discount_type === "PERCENT"
                                 ? `${coupon.discount_value}% OFF`
                                 : `₹${coupon.discount_value} OFF`}
                             </p>
 
-                            <p className="text-xs text-slate-400 mt-1">
+                            <p className="text-xs text-[#1B1B1B] mt-1">
                               Min order ₹{coupon.min_order_value}
                             </p>
 
                             {/* ❗ CONDITION MESSAGE */}
                             {status === "MIN_NOT_MET" && (
-                              <p className="text-xs text-orange-500 mt-1">
+                              <p className="text-xs text-[#1B1B1B] mt-1">
                                 Add ₹{getRemainingAmount(coupon)} more to use
                                 this coupon
                               </p>
                             )}
 
                             {status === "USED" && (
-                              <p className="text-xs text-red-500 mt-1">
+                              <p className="text-xs text-[#1B1B1B] mt-1">
                                 This coupon was already used
                               </p>
                             )}
@@ -1436,8 +1436,8 @@ console.log("FULL CART DATA:", cart);
                             className={`px-4 py-2 text-xs font-bold rounded-lg
             ${
               status === "AVAILABLE"
-                ? "bg-orange-100 text-orange-700 hover:bg-orange-200"
-                : "bg-gray-200 text-gray-400 cursor-not-allowed"
+                ? "bg-[#840117] text-[#1B1B1B] bg-[#5F0010]"
+                : "bg-[#DCC5A8] text-[#1B1B1B] cursor-not-allowed"
             }
           `}
                           >
@@ -1460,16 +1460,16 @@ console.log("FULL CART DATA:", cart);
 
       {/* SLOT MODAL */}
       {showSlotModal && (
-        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-black/60 backdrop-blur-sm p-0 md:p-6">
-          <div className="bg-white w-full md:max-w-lg rounded-t-3xl md:rounded-3xl p-5 md:p-8 max-h-[80vh] overflow-y-auto relative">
+        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-[#1B1B1B] backdrop-blur-sm p-0 md:p-6">
+          <div className="bg-[#FFF5EA] w-full md:max-w-lg rounded-t-3xl md:rounded-3xl p-5 md:p-8 max-h-[80vh] overflow-y-auto relative">
             {/* HEADER */}
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-slate-800">
+              <h2 className="text-xl font-bold text-[#1B1B1B]">
                 Select delivery slot
               </h2>
               <button
                 onClick={() => setShowSlotModal(false)}
-                className="p-2 bg-slate-100 rounded-full hover:bg-slate-200"
+                className="p-2 bg-[#F4E0C7] rounded-full bg-[#5F0010]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1485,20 +1485,20 @@ console.log("FULL CART DATA:", cart);
                     onClick={() => setSelectedDate(d.label)}
                     className={`min-w-[100px] py-3 rounded-xl border flex flex-col items-center justify-center transition-all ${
                       active
-                        ? `${theme.primary} text-white`
-                        : "bg-white border-slate-200"
+                        ? `${theme.primary} text-[#FFFFFF]`
+                        : "bg-[#FFF5EA] border-[#DCC5A8]"
                     }`}
                   >
                     <span
                       className={`font-bold text-sm ${
-                        active ? "text-white" : "text-slate-800"
+                        active ? "text-[#FFFFFF]" : "text-[#1B1B1B]"
                       }`}
                     >
                       {d.label}
                     </span>
                     <span
                       className={`text-xs ${
-                        active ? "opacity-80" : "text-slate-400"
+                        active ? "opacity-80" : "text-[#1B1B1B]"
                       }`}
                     >
                       {d.sub}
@@ -1516,7 +1516,7 @@ console.log("FULL CART DATA:", cart);
                 className={`w-full text-left py-3 px-3 rounded-lg border text-sm font-medium transition-all ${
                   selectedSlot === "Deliver Immediately"
                     ? `${theme.light} ${theme.border} ${theme.primaryText} ring-1`
-                    : "bg-white border-slate-200 hover:bg-slate-50"
+                    : "bg-[#FFF5EA] border-[#DCC5A8] bg-[#5F0010]"
                 }`}
               >
                 🚀 Deliver Immediately
@@ -1533,7 +1533,7 @@ console.log("FULL CART DATA:", cart);
                       className={`w-full text-left py-3 px-3 rounded-lg border text-sm font-medium transition-all ${
                         active
                           ? `${theme.light} ${theme.border} ${theme.primaryText} ring-1`
-                          : "bg-white border-slate-200 hover:bg-slate-50"
+                          : "bg-[#FFF5EA] border-[#DCC5A8] bg-[#5F0010]"
                       }`}
                     >
                       {slot.label}
@@ -1541,14 +1541,14 @@ console.log("FULL CART DATA:", cart);
                   );
                 })
               ) : (
-                <p className="text-center text-slate-500 text-sm py-10">
+                <p className="text-center text-[#1B1B1B] text-sm py-10">
                   No delivery slots available
                 </p>
               )}
             </div>
 
             {/* CONFIRM BUTTON */}
-            <div className="fixed md:static bottom-0 left-0 right-0 p-5 md:p-0 bg-white border-t md:border-t-0">
+            <div className="fixed md:static bottom-0 left-0 right-0 p-5 md:p-0 bg-[#FFF5EA] border-t md:border-t-0">
               <button
                 onClick={() => {
                   if (!selectedSlot) {
@@ -1556,7 +1556,7 @@ console.log("FULL CART DATA:", cart);
                   }
                   setShowSlotModal(false);
                 }}
-                className={`w-full ${theme.primary} text-white font-bold py-4 rounded-xl shadow-lg`}
+                className={`w-full ${theme.primary} text-[#FFFFFF] font-bold py-4 rounded-xl shadow-lg`}
               >
                 Confirm Slot
               </button>
@@ -1567,15 +1567,15 @@ console.log("FULL CART DATA:", cart);
 
       {/* INSTRUCTIONS MODAL */}
       {showInstructionModal && (
-        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-black/50 backdrop-blur-sm p-0 md:p-4">
-          <div className="bg-white w-full max-w-md rounded-t-[20px] md:rounded-2xl overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
-            <div className="flex justify-between items-center p-4 border-b border-gray-100">
-              <h3 className="font-bold text-lg text-gray-800">
+        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-[#1B1B1B] backdrop-blur-sm p-0 md:p-4">
+          <div className="bg-[#FFF5EA] w-full max-w-md rounded-t-[20px] md:rounded-2xl overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
+            <div className="flex justify-between items-center p-4 border-b border-[#DCC5A8]">
+              <h3 className="font-bold text-lg text-[#1B1B1B]">
                 Delivery Instructions
               </h3>
               <button
                 onClick={() => setShowInstructionModal(false)}
-                className="p-2 bg-gray-100 rounded-full hover:bg-gray-200"
+                className="p-2 bg-[#F4E0C7] rounded-full bg-[#5F0010]"
               >
                 <X size={20} />
               </button>
@@ -1589,14 +1589,14 @@ console.log("FULL CART DATA:", cart);
                     className={`cursor-pointer rounded-xl border p-3 flex flex-col items-center justify-center text-center gap-2 h-28 transition-all ${
                       selectedInstruction === opt.label
                         ? `${theme.border} ${theme.light} ${theme.primaryText}`
-                        : "border-gray-200 text-gray-600"
+                        : "border-[#DCC5A8] text-[#1B1B1B]"
                     }`}
                   >
                     <div
                       className={`${
                         selectedInstruction === opt.label
                           ? theme.primaryText
-                          : "text-gray-400"
+                          : "text-[#1B1B1B]"
                       }`}
                     >
                       {opt.icon}
@@ -1613,11 +1613,11 @@ console.log("FULL CART DATA:", cart);
                 onChange={(e) => setCustomInstruction(e.target.value)}
                 maxLength={200}
                 placeholder="e.g. Call me upon arrival"
-                className="w-full mt-1 p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-1 text-sm focus:ring-slate-300"
+                className="w-full mt-1 p-3 border border-[#DCC5A8] rounded-xl focus:outline-none focus:ring-1 text-sm focus:ring-[#DCC5A8]"
               />
               {/* <button
                 onClick={() => setShowInstructionModal(false)}
-                className={`w-full ${theme.primary} text-white font-bold py-3 rounded-xl mt-2`}
+                className={`w-full ${theme.primary} text-[#FFFFFF] font-bold py-3 rounded-xl mt-2`}
               >
                 Confirm
               </button> */}
@@ -1628,15 +1628,15 @@ console.log("FULL CART DATA:", cart);
 
       {/* PAYMENT MODAL */}
       {showPaymentModal && (
-        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 p-0 md:p-4">
-          <div className="bg-white w-full md:max-w-md rounded-t-3xl md:rounded-3xl p-5 md:p-6 overflow-hidden animate-in slide-in-from-bottom duration-300">
+        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-[#1B1B1B] backdrop-blur-sm animate-in fade-in duration-200 p-0 md:p-4">
+          <div className="bg-[#FFF5EA] w-full md:max-w-md rounded-t-3xl md:rounded-3xl p-5 md:p-6 overflow-hidden animate-in slide-in-from-bottom duration-300">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-slate-800">
+              <h2 className="text-xl font-bold text-[#1B1B1B]">
                 Select Payment Method
               </h2>
               <button
                 onClick={() => setShowPaymentModal(false)}
-                className="p-2 bg-slate-100 rounded-full hover:bg-slate-200"
+                className="p-2 bg-[#F4E0C7] rounded-full bg-[#5F0010]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1650,7 +1650,7 @@ console.log("FULL CART DATA:", cart);
                     setSelectedPayment(opt);
                     setShowPaymentModal(false);
                   }}
-                  className="flex items-center justify-between p-4 border border-slate-100 rounded-xl hover:bg-slate-50 cursor-pointer"
+                  className="flex items-center justify-between p-4 border border-[#DCC5A8] rounded-xl bg-[#5F0010] cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
                     <div
@@ -1659,15 +1659,15 @@ console.log("FULL CART DATA:", cart);
                       <opt.icon className="w-6 h-6" />
                     </div>
                     <div>
-                      <p className="font-bold text-slate-800">{opt.name}</p>
-                      <p className="text-xs text-slate-400">{opt.desc}</p>
+                      <p className="font-bold text-[#ffffff]">{opt.name}</p>
+                      <p className="text-xs text-[#ffffff]">{opt.desc}</p>
                     </div>
                   </div>
                   {selectedPayment.id === opt.id && (
                     <div
                       className={`w-5 h-5 rounded-full ${theme.primary} flex items-center justify-center`}
                     >
-                      <div className="w-2 h-2 bg-white rounded-full" />
+                      <div className="w-2 h-2 bg-[#FFF5EA] rounded-full" />
                     </div>
                   )}
                 </div>
@@ -1679,15 +1679,15 @@ console.log("FULL CART DATA:", cart);
 
       {/* ADDRESS MODAL */}
       {showAddressModal && (
-        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 p-0 md:p-6">
-          <div className="bg-white w-full md:max-w-md rounded-t-3xl md:rounded-3xl p-5 md:p-6 h-[70vh] md:h-auto overflow-hidden animate-in slide-in-from-bottom duration-300 flex flex-col">
+        <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-[#1B1B1B] backdrop-blur-sm animate-in fade-in duration-200 p-0 md:p-6">
+          <div className="bg-[#FFF5EA] w-full md:max-w-md rounded-t-3xl md:rounded-3xl p-5 md:p-6 h-[70vh] md:h-auto overflow-hidden animate-in slide-in-from-bottom duration-300 flex flex-col">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-slate-800">
+              <h2 className="text-xl font-bold text-[#1B1B1B]">
                 Select Address
               </h2>
               <button
                 onClick={() => setShowAddressModal(false)}
-                className="p-2 bg-slate-100 rounded-full hover:bg-slate-200"
+                className="p-2 bg-[#F4E0C7] rounded-full bg-[#5F0010]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1705,7 +1705,7 @@ console.log("FULL CART DATA:", cart);
                 </span>
               </button>
 
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-4">
+              <h3 className="text-xs font-bold text-[#1B1B1B] uppercase tracking-wider mt-4">
                 Saved Addresses
               </h3>
 
@@ -1725,19 +1725,19 @@ console.log("FULL CART DATA:", cart);
                     }}
                     className={`p-4 rounded-xl border cursor-pointer transition-all flex items-start gap-3 ${
                       isSelected
-                        ? `${theme.border} bg-slate-50 ring-1 ring-inset ${theme.primaryText}`
-                        : "border-slate-100 hover:border-slate-300"
+                        ? `${theme.border} bg-[#FFF5EA] ring-1 ring-inset ${theme.primaryText}`
+                        : "border-[#DCC5A8] border-[#5F0010]"
                     }`}
                   >
                     {/* ICON BOX */}
                     <div
                       className={`p-2 rounded-lg ${
-                        isSelected ? theme.light : "bg-slate-100"
+                        isSelected ? theme.light : "bg-[#F4E0C7]"
                       }`}
                     >
                       <Icon
                         className={`w-5 h-5 ${
-                          isSelected ? theme.primaryText : "text-slate-500"
+                          isSelected ? theme.primaryText : "text-[#1B1B1B]"
                         }`}
                       />
                     </div>
@@ -1747,7 +1747,7 @@ console.log("FULL CART DATA:", cart);
                       <div className="flex justify-between items-center">
                         <h4
                           className={`font-bold text-sm ${
-                            isSelected ? "text-slate-800" : "text-slate-600"
+                            isSelected ? "text-[#1B1B1B]" : "text-[#1B1B1B]"
                           }`}
                         >
                           {addr.address_type}
@@ -1760,7 +1760,7 @@ console.log("FULL CART DATA:", cart);
                         )}
                       </div>
 
-                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                      <p className="text-xs text-[#1B1B1B] mt-1 leading-relaxed">
                         {addr.full_address}
                       </p>
                     </div>
