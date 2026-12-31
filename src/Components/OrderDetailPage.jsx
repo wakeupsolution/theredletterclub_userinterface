@@ -41,7 +41,7 @@ const OrderDetailPage = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500">Loading order details...</p>
+        <p className="text-[#1B1B1B]">Loading order details...</p>
       </div>
     );
   }
@@ -49,7 +49,7 @@ const OrderDetailPage = () => {
   if (!orderData) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-red-500">Order not found</p>
+        <p className="text-[#1B1B1B]">Order not found</p>
       </div>
     );
   }
@@ -65,17 +65,17 @@ const grandTotal = Number(orderData?.billdetails?.total_amount || 0);
     <div className={`min-h-screen ${theme.gradient} pb-24`}>
 
       {/* HEADER (UNCHANGED) */}
-      <div className="bg-white sticky top-0 z-20 shadow-sm px-4 py-4 flex items-center gap-4">
+      <div className="bg-[#FFF5EA] sticky top-0 z-20 shadow-sm px-4 py-4 flex items-center gap-4">
         <button
           onClick={() => navigate(-1)}
-          className="p-2 rounded-full hover:bg-slate-50 transition"
+          className="p-2 rounded-full bg-[#5F0010] transition"
         >
           <ArrowLeft size={24} />
         </button>
 
         <div className="flex-1">
           <h1 className="font-bold text-lg">Order Details</h1>
-          <p className="text-xs text-slate-500">Order ID: #{orderid}</p>
+          <p className="text-xs text-[#1B1B1B]">Order ID: #{orderid}</p>
         </div>
 
         <div
@@ -89,10 +89,10 @@ const grandTotal = Number(orderData?.billdetails?.total_amount || 0);
       <div className="max-w-3xl mx-auto p-4 space-y-5">
 
         {/* ITEMS */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100">
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-            <Package className="w-5 h-5 text-slate-500" />
-            <h3 className="font-bold text-slate-800">
+        <div className="bg-[#FFF5EA] rounded-2xl shadow-sm border border-[#DCC5A8]">
+          <div className="px-5 py-4 border-b border-[#DCC5A8] flex items-center gap-2">
+            <Package className="w-5 h-5 text-[#1B1B1B]" />
+            <h3 className="font-bold text-[#1B1B1B]">
               Items ({orderData.itmdetails.length})
             </h3>
           </div>
@@ -103,15 +103,15 @@ const grandTotal = Number(orderData?.billdetails?.total_amount || 0);
               className="px-5 py-4 flex justify-between items-center border-b last:border-b-0"
             >
               <div>
-                <p className="font-semibold text-slate-800">
+                <p className="font-semibold text-[#1B1B1B]">
                   {item.itmname}
                 </p>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-[#1B1B1B] mt-1">
                   {item.qty} × {item.unit}
                 </p>
               </div>
 
-              <p className="font-bold text-slate-900">
+              <p className="font-bold text-[#1B1B1B]">
                 ₹{item.total}
               </p>
             </div>
@@ -122,32 +122,32 @@ const grandTotal = Number(orderData?.billdetails?.total_amount || 0);
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           {/* ADDRESS */}
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-            <h3 className="font-bold flex items-center gap-2 mb-3 text-slate-800">
+          <div className="bg-[#FFF5EA] p-5 rounded-2xl shadow-sm border border-[#DCC5A8]">
+            <h3 className="font-bold flex items-center gap-2 mb-3 text-[#1B1B1B]">
               <MapPin size={18} /> Delivery Address
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-[#1B1B1B] leading-relaxed">
               {orderData.address}
             </p>
           </div>
 
           {/* PAYMENT */}
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-            <h3 className="font-bold flex items-center gap-2 mb-3 text-slate-800">
+          <div className="bg-[#FFF5EA] p-5 rounded-2xl shadow-sm border border-[#DCC5A8]">
+            <h3 className="font-bold flex items-center gap-2 mb-3 text-[#1B1B1B]">
               <CreditCard size={18} /> Payment Details
             </h3>
 
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-500">Method</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-[#1B1B1B]">Method</span>
+                <span className="font-semibold text-[#1B1B1B]">
                   {orderData.paydetails.pay_mode}
                 </span>
               </div>
 
               <div className="flex justify-between">
-                <span className="text-slate-500">Date</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-[#1B1B1B]">Date</span>
+                <span className="font-semibold text-[#1B1B1B]">
                   {orderData.paydetails.pay_date}
                 </span>
               </div>
@@ -157,31 +157,31 @@ const grandTotal = Number(orderData?.billdetails?.total_amount || 0);
         </div>
 
         {/* BILL SUMMARY */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-          <h3 className="font-bold text-slate-800 mb-4">
+        <div className="bg-[#FFF5EA] p-6 rounded-2xl shadow-sm border border-[#DCC5A8]">
+          <h3 className="font-bold text-[#1B1B1B] mb-4">
             Bill Summary
           </h3>
 
         <div className="space-y-3 text-sm">
 
-  <div className="flex justify-between text-slate-600">
+  <div className="flex justify-between text-[#1B1B1B]">
     <span>Subtotal</span>
     <span>₹{subtotal}</span>
   </div>
 
-  <div className="flex justify-between text-slate-600">
+  <div className="flex justify-between text-[#1B1B1B]">
     <span>Handling Fee</span>
     <span>₹{handlingFee}</span>
   </div>
 
-  <div className="flex justify-between text-slate-600">
+  <div className="flex justify-between text-[#1B1B1B]">
     <span>Delivery Fee</span>
     <span>{deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}</span>
   </div>
 
   {/* ✅ COUPON */}
  {discount > 0 && (
-  <div className="flex justify-between items-center bg-green-50 border border-green-200 px-3 py-2 rounded-lg text-green-700">
+  <div className="flex justify-between items-center bg-[#F4E0C7] border border-[#DCC5A8] px-3 py-2 rounded-lg text-[#1B1B1B]">
     <span>🎉 {orderData.billdetails.coupon_code}</span>
     <span>-₹{discount}</span>
   </div>
@@ -190,7 +190,7 @@ const grandTotal = Number(orderData?.billdetails?.total_amount || 0);
 
 
   <div className="border-t pt-3 flex justify-between items-center">
-    <span className="text-base font-bold text-slate-900">Grand Total</span>
+    <span className="text-base font-bold text-[#1B1B1B]">Grand Total</span>
     <span className={`text-xl font-extrabold ${theme.primaryText}`}>
       ₹{grandTotal}
     </span>

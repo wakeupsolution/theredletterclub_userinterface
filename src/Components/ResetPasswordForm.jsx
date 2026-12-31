@@ -28,31 +28,31 @@ import {
 // --- SEASONAL CONFIGURATION ---
 const SEASON_CONFIG = {
   winter: {
-    name: "Winter Fest",
-    primary: "#4f46e5", 
-    gradient: "linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)",
-    glassTint: "rgba(79, 70, 229, 0.15)",
+    
+    primary: "#840117", 
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Snowflake,
   },
   summer: {
-    name: "Summer Chill",
-    primary: "#f97316", 
-    gradient: "linear-gradient(135deg, #f97316 0%, #c2410c 100%)",
-    glassTint: "rgba(249, 115, 22, 0.15)",
+     
+    primary: "#840117", 
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Sun,
   },
   spring: {
-    name: "Spring Bloom",
-    primary: "#059669", 
-    gradient: "linear-gradient(135deg, #059669 0%, #047857 100%)",
-    glassTint: "rgba(5, 150, 105, 0.15)",
+     
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Flower2,
   },
   monsoon: {
     name: "Monsoon Sale",
-    primary: "#0891b2", 
-    gradient: "linear-gradient(135deg, #0891b2 0%, #0e7490 100%)",
-    glassTint: "rgba(8, 145, 178, 0.15)",
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: CloudRain,
   },
 };
@@ -108,7 +108,7 @@ export default function ResetPasswordForm() {
             left: 0,
             width: "100%",
             height: "100%",
-            background: "rgba(0, 0, 0, 0.4)", 
+            background: "rgba(132, 1, 23, 0.4)", 
           }
         }}
       >
@@ -142,7 +142,7 @@ export default function ResetPasswordForm() {
           background: "rgba(255, 255, 255, 0.8)", 
           backdropFilter: "blur(20px)",
           border: { xs: "none", md: "1px solid rgba(255, 255, 255, 0.5)" },
-          boxShadow: { xs: "none", md: "0 25px 50px -12px rgba(0, 0, 0, 0.5)" },
+          boxShadow: { xs: "none", md: "0 25px 50px -12px rgba(132, 1, 23, 0.5)" },
           overflow: { xs: "auto", md: "hidden" },
         }}
       >
@@ -160,8 +160,8 @@ export default function ResetPasswordForm() {
             alignItems: { xs: "center", md: "flex-start" },
             textAlign: { xs: "center", md: "left" },
             position: "relative",
-            borderRight: { md: "1px solid rgba(255,255,255,0.3)" },
-            borderBottom: { xs: "1px solid rgba(255,255,255,0.3)", md: "none" }
+            borderRight: { md: "1px solid rgba(255, 255, 255,0.3)" },
+            borderBottom: { xs: "1px solid rgba(255, 255, 255,0.3)", md: "none" }
           }}
         >
             {/* Background Blob */}
@@ -193,18 +193,18 @@ export default function ResetPasswordForm() {
                 variant={isDesktop ? "h2" : "h3"} 
                 sx={{ 
                     fontWeight: 800, 
-                    color: "#1a1a1a", 
+                    color: "#1B1B1B", 
                     lineHeight: 1, 
                     mb: 2, 
                     zIndex: 2,
-                    textShadow: "0 2px 10px rgba(255,255,255,0.5)"
+                    textShadow: "0 2px 10px rgba(255, 255, 255,0.5)"
                 }}
             >
                 Reset<br/>
                 <span style={{ color: theme.primary }}>Password</span>
             </Typography>
 
-            <Typography variant="body1" sx={{ color: "#333", fontWeight: 500, mt: 1, maxWidth: 300, zIndex: 2 }}>
+            <Typography variant="body1" sx={{ color: "#1B1B1B", fontWeight: 500, mt: 1, maxWidth: 300, zIndex: 2 }}>
                 Please create a strong password to keep your grocery orders and payment details safe.
             </Typography>
         </Box>
@@ -214,7 +214,7 @@ export default function ResetPasswordForm() {
           sx={{
             flex: 1.1,
             p: { xs: 4, md: 8 },
-            bgcolor: "rgba(255,255,255,0.95)",
+            bgcolor: "rgba(255, 255, 255,0.95)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -225,13 +225,13 @@ export default function ResetPasswordForm() {
             <Box sx={{ p: 1, borderRadius: '12px', bgcolor: `${theme.primary}15` }}>
                 <CheckCircle2 color={theme.primary} size={24} />
             </Box>
-            <Typography variant="h5" fontWeight={700} sx={{ color: '#111' }}>
+            <Typography variant="h5" fontWeight={700} sx={{ color: '#1B1B1B' }}>
                 New Credentials
             </Typography>
           </Box>
 
           {/* New Password Input */}
-          <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 600, color: "#333" }}>
+          <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 600, color: "#1B1B1B" }}>
             New Password
           </Typography>
           <TextField
@@ -243,12 +243,12 @@ export default function ResetPasswordForm() {
             onChange={(e) => setNewPassword(e.target.value)}
             InputProps={{
               startAdornment: (
-                 <InputAdornment position="start"><Lock size={18} color="#9ca3af" /></InputAdornment>
+                 <InputAdornment position="start"><Lock size={18} color="#1B1B1B" /></InputAdornment>
               ),
               endAdornment: (
                 <InputAdornment position="end">
                   <IconButton onClick={handleTogglePassword} edge="end">
-                    {showPassword ? <EyeOff size={18} color="#9ca3af" /> : <Eye size={18} color="#9ca3af" />}
+                    {showPassword ? <EyeOff size={18} color="#1B1B1B" /> : <Eye size={18} color="#1B1B1B" />}
                   </IconButton>
                 </InputAdornment>
               ),
@@ -258,7 +258,7 @@ export default function ResetPasswordForm() {
               "& .MuiOutlinedInput-root": {
                 borderRadius: "16px",
                 bgcolor: "white",
-                "& fieldset": { borderColor: "#e5e7eb" },
+                "& fieldset": { borderColor: "#DCC5A8" },
                 "&:hover fieldset": { borderColor: theme.primary },
                 "&.Mui-focused fieldset": { borderColor: theme.primary },
               },
@@ -266,7 +266,7 @@ export default function ResetPasswordForm() {
           />
 
           {/* Confirm Password Input */}
-          <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 600, color: "#333" }}>
+          <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 600, color: "#1B1B1B" }}>
             Confirm Password
           </Typography>
           <TextField
@@ -278,12 +278,12 @@ export default function ResetPasswordForm() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             InputProps={{
               startAdornment: (
-                <InputAdornment position="start"><Lock size={18} color="#9ca3af" /></InputAdornment>
+                <InputAdornment position="start"><Lock size={18} color="#1B1B1B" /></InputAdornment>
              ),
               endAdornment: (
                 <InputAdornment position="end">
                   <IconButton onClick={handleTogglePassword} edge="end">
-                    {showPassword ? <EyeOff size={18} color="#9ca3af" /> : <Eye size={18} color="#9ca3af" />}
+                    {showPassword ? <EyeOff size={18} color="#1B1B1B" /> : <Eye size={18} color="#1B1B1B" />}
                   </IconButton>
                 </InputAdornment>
               ),
@@ -293,7 +293,7 @@ export default function ResetPasswordForm() {
               "& .MuiOutlinedInput-root": {
                 borderRadius: "16px",
                 bgcolor: "white",
-                "& fieldset": { borderColor: "#e5e7eb" },
+                "& fieldset": { borderColor: "#DCC5A8" },
                 "&:hover fieldset": { borderColor: theme.primary },
                 "&.Mui-focused fieldset": { borderColor: theme.primary },
               },

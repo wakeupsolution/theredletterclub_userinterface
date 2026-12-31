@@ -21,39 +21,39 @@ import { fetchAddresses, deleteAddressAPI,setDefaultAPI  } from "../api/addressA
 // --- CONFIG ---
 const SEASON_CONFIG = {
   winter: {
-    name: "Winter Fest",
-    gradient: "bg-gradient-to-br from-blue-50 via-slate-50 to-indigo-50",
-    primary: "bg-indigo-600",
-    primaryText: "text-indigo-600",
-    accent: "bg-indigo-50",
-    border: "border-indigo-100",
+    
+    gradient: "bg-gradient-to-br from-[#840117] via-[#F4E0C7] to-[#5F0010]",
+    primary: "bg-[#840117]",
+    primaryText: "text-[#1B1B1B]",
+    accent: "bg-[#F4E0C7]",
+    border: "border-[#DCC5A8]",
     icon: Snowflake,
   },
   summer: {
-    name: "Summer Chill",
-    gradient: "bg-gradient-to-br from-orange-50 via-yellow-50 to-amber-50",
-    primary: "bg-orange-500",
-    primaryText: "text-orange-600",
-    accent: "bg-orange-50",
-    border: "border-orange-100",
+     
+    gradient: "bg-gradient-to-br from-[#840117] via-[#F4E0C7] to-[#5F0010]",
+    primary: "bg-[#840117]",
+    primaryText: "text-[#1B1B1B]",
+    accent: "bg-[#F4E0C7]",
+    border: "border-[#DCC5A8]",
     icon: Sun,
   },
   spring: {
-    name: "Spring Bloom",
-    gradient: "bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50",
-    primary: "bg-emerald-600",
-    primaryText: "text-emerald-600",
-    accent: "bg-emerald-50",
-    border: "border-emerald-100",
+     
+    gradient: "bg-gradient-to-br from-[#840117] via-[#F4E0C7] to-[#5F0010]",
+    primary: "bg-[#840117]",
+    primaryText: "text-[#1B1B1B]",
+    accent: "bg-[#F4E0C7]",
+    border: "border-[#DCC5A8]",
     icon: Flower2,
   },
   monsoon: {
-    name: "Monsoon",
-    gradient: "bg-gradient-to-br from-slate-200 via-gray-100 to-slate-300",
-    primary: "bg-teal-600",
-    primaryText: "text-teal-600",
-    accent: "bg-teal-50",
-    border: "border-teal-100",
+     
+    gradient: "bg-gradient-to-br from-[#840117] via-[#F4E0C7] to-[#5F0010]",
+    primary: "bg-[#840117]",
+    primaryText: "text-[#1B1B1B]",
+    accent: "bg-[#F4E0C7]",
+    border: "border-[#DCC5A8]",
     icon: CloudRain,
   },
 };
@@ -146,17 +146,17 @@ const SavedAddressesPage = () => {
     <div className={`min-h-screen ${theme.gradient} pb-10`}>
       {/* Header */}
       <div
-        className={`bg-white/80 backdrop-blur-md sticky top-0 z-10 shadow-sm border-b ${theme.border}`}
+        className={`bg-[#FFF5EA] backdrop-blur-md sticky top-0 z-10 shadow-sm border-b ${theme.border}`}
       >
         <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={() => navigate(-1)}
-              className="p-2 -ml-2 hover:bg-slate-100 rounded-full transition"
+              className="p-2 -ml-2 bg-[#5F0010] rounded-full transition"
             >
-              <ArrowLeft className="w-5 h-5 text-slate-600" />
+              <ArrowLeft className="w-5 h-5 text-[#1B1B1B]" />
             </button>
-            <h1 className="font-bold text-lg text-slate-800">
+            <h1 className="font-bold text-lg text-[#1B1B1B]">
               Saved Addresses
             </h1>
           </div>
@@ -177,7 +177,7 @@ const SavedAddressesPage = () => {
       {/* Content Container */}
       <div className="max-w-6xl mx-auto p-4 md:p-8">
         {loading && (
-          <p className="text-sm text-slate-500 mb-3">Loading addresses...</p>
+          <p className="text-sm text-[#1B1B1B] mb-3">Loading addresses...</p>
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
@@ -185,7 +185,7 @@ const SavedAddressesPage = () => {
           <button
             onClick={() => navigate("/add-address")}
             className={`
-              min-h-[180px] rounded-2xl border-2 border-dashed ${theme.border} bg-white/40 hover:bg-white 
+              min-h-[180px] rounded-2xl border-2 border-dashed ${theme.border} bg-[#FFF5EA] bg-[#5F0010] 
               flex flex-col items-center justify-center gap-3 group transition-all duration-300
               hover:shadow-md hover:scale-[1.02]
             `}
@@ -214,12 +214,12 @@ const SavedAddressesPage = () => {
                 key={addr.address_id}
                 onClick={() => setDefault(addr.address_id)}
                 className={`
-                  relative bg-white p-6 rounded-2xl shadow-sm border-2 cursor-pointer transition-all duration-300
+                  relative bg-[#FFF5EA] p-6 rounded-2xl shadow-sm border-2 cursor-pointer transition-all duration-300
                   hover:shadow-md hover:scale-[1.02] min-h-[180px] flex flex-col justify-between
                   ${
                     isSelected
                       ? `${theme.border} ring-1 ring-inset ${theme.primaryText}/20`
-                      : "border-transparent hover:border-slate-200"
+                      : "border-[#DCC5A8] border-[#5F0010]"
                   }
                 `}
               >
@@ -228,22 +228,22 @@ const SavedAddressesPage = () => {
                   <div className="flex items-center gap-3">
                     <div
                       className={`p-3 rounded-xl ${
-                        isSelected ? theme.accent : "bg-slate-100"
+                        isSelected ? theme.accent : "bg-[#F4E0C7]"
                       }`}
                     >
                       <Icon
                         className={`w-5 h-5 ${
-                          isSelected ? theme.primaryText : "text-slate-500"
+                          isSelected ? theme.primaryText : "text-[#1B1B1B]"
                         }`}
                       />
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-800 text-lg">
+                      <h3 className="font-bold text-[#1B1B1B] text-lg">
                         {addr.address_type || "Other"}
                       </h3>
                       {isSelected && (
                         <span
-                          className={`inline-block text-[10px] px-2 py-0.5 rounded-full ${theme.primary} text-white font-bold tracking-wide mt-1`}
+                          className={`inline-block text-[10px] px-2 py-0.5 rounded-full ${theme.primary} text-[#FFFFFF] font-bold tracking-wide mt-1`}
                         >
                           DEFAULT
                         </span>
@@ -256,7 +256,7 @@ const SavedAddressesPage = () => {
                       e.stopPropagation();
                       toggleMenu(addr.address_id);
                     }}
-                    className="p-2 hover:bg-slate-100 rounded-full text-slate-400 -mr-2 -mt-2"
+                    className="p-2 bg-[#5F0010] rounded-full text-[#1B1B1B] -mr-2 -mt-2"
                   >
                     <MoreVertical className="w-5 h-5" />
                   </button>
@@ -264,10 +264,10 @@ const SavedAddressesPage = () => {
 
                 {/* Address Text */}
                 <div className="mt-4 pl-1">
-                  <p className="text-slate-700 font-medium text-base">
+                  <p className="text-[#1B1B1B] font-medium text-base">
                     {line1}
                   </p>
-                  <p className="text-slate-500 text-sm mt-1">
+                  <p className="text-[#1B1B1B] text-sm mt-1">
                     {line2}
                     {line2 && city ? ", " : ""}
                     {city}
@@ -283,13 +283,13 @@ const SavedAddressesPage = () => {
                       />
                     </div>
                   ) : (
-                    <div className="w-6 h-6 rounded-full border-2 border-slate-200 group-hover:border-slate-300" />
+                    <div className="w-6 h-6 rounded-full border-2 border-[#DCC5A8] group-border-[#5F0010]" />
                   )}
                 </div>
 
                 {/* Dropdown Menu */}
                 {activeMenu === addr.address_id && (
-                  <div className="absolute top-12 right-4 bg-white shadow-xl rounded-xl border border-slate-100 z-20 w-40 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+                  <div className="absolute top-12 right-4 bg-[#FFF5EA] shadow-xl rounded-xl border border-[#DCC5A8] z-20 w-40 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
@@ -297,7 +297,7 @@ const SavedAddressesPage = () => {
                         // Navigate to edit page and pass full address row
                         navigate("/edit-address", { state: { address: addr } });
                       }}
-                      className="w-full text-left px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition"
+                      className="w-full text-left px-4 py-3 text-sm font-semibold text-[#1B1B1B] bg-[#5F0010] flex items-center gap-3 transition"
                     >
                       <Edit2 className="w-4 h-4" /> Edit
                     </button>
@@ -306,7 +306,7 @@ const SavedAddressesPage = () => {
                         e.stopPropagation();
                         handleDelete(addr.address_id);
                       }}
-                      className="w-full text-left px-4 py-3 text-sm font-semibold text-red-500 hover:bg-red-50 flex items-center gap-3 transition"
+                      className="w-full text-left px-4 py-3 text-sm font-semibold text-[#1B1B1B] bg-[#5F0010] flex items-center gap-3 transition"
                     >
                       <Trash2 className="w-4 h-4" /> Delete
                     </button>

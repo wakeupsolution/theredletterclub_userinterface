@@ -29,34 +29,34 @@ import toast from "react-hot-toast";
 // ================= SEASON CONFIG ==================
 const SEASON_CONFIG = {
   winter: {
-    name: "Winter Fest",
-    primary: "#4f46e5",
-    gradient: "linear-gradient(135deg, #4f46e5, #3730a3)",
-    glassTint: "rgba(79, 70, 229, 0.15)",
+   
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Snowflake,
     headline: "Cozy Savings",
   },
   summer: {
-    name: "Summer Chill",
-    primary: "#f97316",
-    gradient: "linear-gradient(135deg, #f97316, #c2410c)",
-    glassTint: "rgba(249, 115, 22, 0.15)",
+     
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Sun,
     headline: "Fresh & Cool",
   },
   spring: {
-    name: "Spring Bloom",
-    primary: "#059669",
-    gradient: "linear-gradient(135deg, #059669, #047857)",
-    glassTint: "rgba(5, 150, 105, 0.15)",
+     
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Flower2,
     headline: "New Beginnings",
   },
   monsoon: {
     name: "Monsoon Sale",
-    primary: "#0891b2",
-    gradient: "linear-gradient(135deg, #0891b2, #0e7490)",
-    glassTint: "rgba(8, 145, 178, 0.15)",
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: CloudRain,
     headline: "Rainy Deals",
   },
@@ -173,7 +173,7 @@ export default function LoginForm() {
             content: '""',
             position: "absolute",
             inset: 0,
-            background: "rgba(0,0,0,0.4)",
+            background: "rgba(132, 1, 23,0.4)",
           },
         }}
       >
@@ -197,7 +197,7 @@ export default function LoginForm() {
           maxWidth: 1000,
           minHeight: { xs: "100vh", md: 600 },
           borderRadius: { xs: 0, md: "30px" },
-          background: "rgba(255,255,255,0.8)",
+          background: "rgba(255, 255, 255,0.8)",
           backdropFilter: "blur(20px)",
           overflow: { xs: "auto", md: "hidden" },
         }}
@@ -226,7 +226,7 @@ export default function LoginForm() {
           <Typography
             variant={isDesktop ? "h2" : "h3"}
             fontWeight={800}
-            sx={{ color: "#6E1423" }}
+            sx={{ color: "#840117" }}
           >
             The Red Letter Club <br />
           </Typography>
@@ -241,7 +241,7 @@ export default function LoginForm() {
           sx={{
             flex: 1.1,
             p: { xs: 4, md: 8 },
-            bgcolor: "rgba(255,255,255,0.95)",
+            bgcolor: "rgba(255, 255, 255,0.95)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",

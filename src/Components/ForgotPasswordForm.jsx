@@ -27,31 +27,31 @@ import {
 // --- SEASONAL CONFIGURATION (Same as Login for consistency) ---
 const SEASON_CONFIG = {
   winter: {
-    name: "Winter Fest",
-    primary: "#4f46e5", 
-    gradient: "linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)",
-    glassTint: "rgba(79, 70, 229, 0.15)",
+    
+    primary: "#840117", 
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Snowflake,
   },
   summer: {
-    name: "Summer Chill",
-    primary: "#f97316", 
-    gradient: "linear-gradient(135deg, #f97316 0%, #c2410c 100%)",
-    glassTint: "rgba(249, 115, 22, 0.15)",
+     
+    primary: "#840117", 
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Sun,
   },
   spring: {
-    name: "Spring Bloom",
-    primary: "#059669", 
-    gradient: "linear-gradient(135deg, #059669 0%, #047857 100%)",
-    glassTint: "rgba(5, 150, 105, 0.15)",
+     
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Flower2,
   },
   monsoon: {
     name: "Monsoon Sale",
-    primary: "#0891b2", 
-    gradient: "linear-gradient(135deg, #0891b2 0%, #0e7490 100%)",
-    glassTint: "rgba(8, 145, 178, 0.15)",
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: CloudRain,
   },
 };
@@ -103,7 +103,7 @@ export default function ForgotPasswordForm() {
             left: 0,
             width: "100%",
             height: "100%",
-            background: "rgba(0, 0, 0, 0.4)", 
+            background: "rgba(132, 1, 23, 0.4)", 
           }
         }}
       >
@@ -137,7 +137,7 @@ export default function ForgotPasswordForm() {
           background: "rgba(255, 255, 255, 0.8)", 
           backdropFilter: "blur(20px)",
           border: { xs: "none", md: "1px solid rgba(255, 255, 255, 0.5)" },
-          boxShadow: { xs: "none", md: "0 25px 50px -12px rgba(0, 0, 0, 0.5)" },
+          boxShadow: { xs: "none", md: "0 25px 50px -12px rgba(132, 1, 23, 0.5)" },
           overflow: { xs: "auto", md: "hidden" },
         }}
       >
@@ -155,8 +155,8 @@ export default function ForgotPasswordForm() {
             alignItems: { xs: "center", md: "flex-start" },
             textAlign: { xs: "center", md: "left" },
             position: "relative",
-            borderRight: { md: "1px solid rgba(255,255,255,0.3)" },
-            borderBottom: { xs: "1px solid rgba(255,255,255,0.3)", md: "none" }
+            borderRight: { md: "1px solid rgba(255, 255, 255,0.3)" },
+            borderBottom: { xs: "1px solid rgba(255, 255, 255,0.3)", md: "none" }
           }}
         >
             {/* Background Blob */}
@@ -179,7 +179,7 @@ export default function ForgotPasswordForm() {
                     position: 'absolute', 
                     top: { xs: 20, md: 40 }, 
                     left: { xs: 20, md: 40 },
-                    color: '#333',
+                    color: '#1B1B1B',
                     textTransform: 'none',
                     fontWeight: 600
                 }}
@@ -204,18 +204,18 @@ export default function ForgotPasswordForm() {
                 variant={isDesktop ? "h2" : "h3"} 
                 sx={{ 
                     fontWeight: 800, 
-                    color: "#1a1a1a", 
+                    color: "#1B1B1B", 
                     lineHeight: 1, 
                     mb: 2, 
                     zIndex: 2,
-                    textShadow: "0 2px 10px rgba(255,255,255,0.5)"
+                    textShadow: "0 2px 10px rgba(255, 255, 255,0.5)"
                 }}
             >
                 Forgot<br/>
                 <span style={{ color: theme.primary }}>Password?</span>
             </Typography>
 
-            <Typography variant="body1" sx={{ color: "#333", fontWeight: 500, mt: 1, maxWidth: 300, zIndex: 2 }}>
+            <Typography variant="body1" sx={{ color: "#1B1B1B", fontWeight: 500, mt: 1, maxWidth: 300, zIndex: 2 }}>
                 Don't worry, it happens to the best of us. We'll help you get back to shopping in no time.
             </Typography>
         </Box>
@@ -225,7 +225,7 @@ export default function ForgotPasswordForm() {
           sx={{
             flex: 1.1,
             p: { xs: 4, md: 8 },
-            bgcolor: "rgba(255,255,255,0.95)",
+            bgcolor: "rgba(255, 255, 255,0.95)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -236,12 +236,12 @@ export default function ForgotPasswordForm() {
             <Box sx={{ p: 1, borderRadius: '12px', bgcolor: `${theme.primary}15` }}>
                 <KeyRound color={theme.primary} size={24} />
             </Box>
-            <Typography variant="h5" fontWeight={700} sx={{ color: '#111' }}>
+            <Typography variant="h5" fontWeight={700} sx={{ color: '#1B1B1B' }}>
                 Reset Credentials
             </Typography>
           </Box>
 
-          <Typography variant="body2" sx={{ mb: 4, color: '#666' }}>
+          <Typography variant="body2" sx={{ mb: 4, color: '#1B1B1B' }}>
             Enter the email address associated with your <b>SB Grocery</b> account and we'll send you a link to reset your password.
           </Typography>
 
@@ -253,14 +253,14 @@ export default function ForgotPasswordForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             InputProps={{
-              endAdornment: <Mail size={18} color="#9ca3af" />,
+              endAdornment: <Mail size={18} color="#1B1B1B" />,
             }}
             sx={{
               mb: 4,
               "& .MuiOutlinedInput-root": {
                 borderRadius: "16px",
                 bgcolor: "white",
-                "& fieldset": { borderColor: "#e5e7eb" },
+                "& fieldset": { borderColor: "#DCC5A8" },
                 "&:hover fieldset": { borderColor: theme.primary },
                 "&.Mui-focused fieldset": { borderColor: theme.primary },
               },
@@ -299,7 +299,7 @@ export default function ForgotPasswordForm() {
                     alignItems: 'center', 
                     justifyContent: 'center', 
                     gap: 1, 
-                    color: '#666', 
+                    color: '#1B1B1B', 
                     fontWeight: 600, 
                     cursor: 'pointer' 
                 }}

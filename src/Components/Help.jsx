@@ -113,12 +113,12 @@ export default function Help() {
         }
 
         .help-header{
-          background: linear-gradient(135deg, #2563eb, #1e40af);
+          background: linear-gradient(135deg, #840117 0%, #5F0010 100%);
           padding: 25px;
           border-radius: 16px;
-          color: white;
+          color: #FFFFFF;
           margin-bottom: 25px;
-          box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+          box-shadow: 0px 10px 25px rgba(132, 1, 23,0.15);
         }
 
         .help-header-left{
@@ -139,10 +139,10 @@ export default function Help() {
         }
 
         .support-card{
-          background: #fff;
+          background: #FFF5EA;
           padding: 25px;
           border-radius: 16px;
-          box-shadow: 0px 8px 25px rgba(0,0,0,0.08);
+          box-shadow: 0px 8px 25px rgba(132, 1, 23,0.08);
           margin-bottom: 30px;
         }
 
@@ -160,11 +160,11 @@ export default function Help() {
           align-items: center;
           gap: 10px;
           margin: 10px 0;
-          color: #333;
+          color: #1B1B1B;
         }
 
         .link{
-          color: #2563eb;
+          color: #840117;
           font-weight: bold;
           text-decoration: none;
         }
@@ -191,17 +191,17 @@ export default function Help() {
           align-items: center;
           gap: 8px;
           transition: 0.3s;
-          color: white;
+          color: #FFFFFF;
         }
 
         .btn:hover{
           transform: translateY(-3px);
-          box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+          box-shadow: 0 8px 20px rgba(132, 1, 23,0.15);
         }
 
-        .call-btn{ background: #2563eb; }
-        .whatsapp-btn{ background: #16a34a; }
-        .email-btn{ background: #f97316; }
+        .call-btn{ background: #840117; }
+        .whatsapp-btn{ background: #840117; }
+        .email-btn{ background: #840117; }
 
         .faq-section h3{
           margin-bottom: 15px;
@@ -215,16 +215,16 @@ export default function Help() {
         }
 
         .faq-card{
-          background: #f9fafb;
+          background: #F4E0C7;
           padding: 18px;
           border-radius: 14px;
-          border: 1px solid #eee;
+          border: 1px solid #DCC5A8;
           transition: 0.2s;
         }
 
         .faq-card:hover{
           transform: scale(1.02);
-          box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+          box-shadow: 0 6px 16px rgba(132, 1, 23,0.08);
         }
 
         .faq-card h4{
@@ -235,7 +235,7 @@ export default function Help() {
         .faq-card p{
           margin: 0;
           font-size: 14px;
-          color: #555;
+          color: #1B1B1B;
         }
 
         /* Responsive */

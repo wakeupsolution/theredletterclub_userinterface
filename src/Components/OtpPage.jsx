@@ -26,31 +26,31 @@ import {
 // --- SEASONAL CONFIGURATION ---
 const SEASON_CONFIG = {
   winter: {
-    name: "Winter Fest",
-    primary: "#4f46e5", 
-    gradient: "linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)",
-    glassTint: "rgba(79, 70, 229, 0.15)",
+    
+    primary: "#840117", 
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Snowflake,
   },
   summer: {
-    name: "Summer Chill",
-    primary: "#f97316", 
-    gradient: "linear-gradient(135deg, #f97316 0%, #c2410c 100%)",
-    glassTint: "rgba(249, 115, 22, 0.15)",
+     
+    primary: "#840117", 
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Sun,
   },
   spring: {
-    name: "Spring Bloom",
-    primary: "#059669", 
-    gradient: "linear-gradient(135deg, #059669 0%, #047857 100%)",
-    glassTint: "rgba(5, 150, 105, 0.15)",
+     
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: Flower2,
   },
   monsoon: {
     name: "Monsoon Sale",
-    primary: "#0891b2", 
-    gradient: "linear-gradient(135deg, #0891b2 0%, #0e7490 100%)",
-    glassTint: "rgba(8, 145, 178, 0.15)",
+    primary: "#840117",
+    gradient: "linear-gradient(135deg, #840117 0%, #5F0010 100%)",
+    glassTint: "rgba(132, 1, 23, 0.15)",
     icon: CloudRain,
   },
 };
@@ -155,7 +155,7 @@ export default function OtpPage() {
             left: 0,
             width: "100%",
             height: "100%",
-            background: "rgba(0, 0, 0, 0.4)", 
+            background: "rgba(132, 1, 23, 0.4)", 
           }
         }}
       >
@@ -189,7 +189,7 @@ export default function OtpPage() {
           background: "rgba(255, 255, 255, 0.8)", 
           backdropFilter: "blur(20px)",
           border: { xs: "none", md: "1px solid rgba(255, 255, 255, 0.5)" },
-          boxShadow: { xs: "none", md: "0 25px 50px -12px rgba(0, 0, 0, 0.5)" },
+          boxShadow: { xs: "none", md: "0 25px 50px -12px rgba(132, 1, 23, 0.5)" },
           overflow: { xs: "auto", md: "hidden" },
         }}
       >
@@ -207,8 +207,8 @@ export default function OtpPage() {
             alignItems: { xs: "center", md: "flex-start" },
             textAlign: { xs: "center", md: "left" },
             position: "relative",
-            borderRight: { md: "1px solid rgba(255,255,255,0.3)" },
-            borderBottom: { xs: "1px solid rgba(255,255,255,0.3)", md: "none" }
+            borderRight: { md: "1px solid rgba(255, 255, 255,0.3)" },
+            borderBottom: { xs: "1px solid rgba(255, 255, 255,0.3)", md: "none" }
           }}
         >
             <Box sx={{ 
@@ -229,7 +229,7 @@ export default function OtpPage() {
                     position: 'absolute', 
                     top: { xs: 20, md: 40 }, 
                     left: { xs: 20, md: 40 },
-                    color: '#333',
+                    color: '#1B1B1B',
                     textTransform: 'none',
                     fontWeight: 600
                 }}
@@ -254,18 +254,18 @@ export default function OtpPage() {
                 variant={isDesktop ? "h2" : "h3"} 
                 sx={{ 
                     fontWeight: 800, 
-                    color: "#1a1a1a", 
+                    color: "#1B1B1B", 
                     lineHeight: 1, 
                     mb: 2, 
                     zIndex: 2,
-                    textShadow: "0 2px 10px rgba(255,255,255,0.5)"
+                    textShadow: "0 2px 10px rgba(255, 255, 255,0.5)"
                 }}
             >
                 Verify<br/>
                 <span style={{ color: theme.primary }}>Your Account</span>
             </Typography>
 
-            <Typography variant="body1" sx={{ color: "#333", fontWeight: 500, mt: 1, maxWidth: 300, zIndex: 2 }}>
+            <Typography variant="body1" sx={{ color: "#1B1B1B", fontWeight: 500, mt: 1, maxWidth: 300, zIndex: 2 }}>
                 Enter the 6-digit code sent to your email to confirm your identity.
             </Typography>
         </Box>
@@ -275,7 +275,7 @@ export default function OtpPage() {
           sx={{
             flex: 1.1,
             p: { xs: 3, md: 8 },
-            bgcolor: "rgba(255,255,255,0.95)",
+            bgcolor: "rgba(255, 255, 255,0.95)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -286,7 +286,7 @@ export default function OtpPage() {
             <Box sx={{ p: 1, borderRadius: '12px', bgcolor: `${theme.primary}15` }}>
                 <Smartphone color={theme.primary} size={24} />
             </Box>
-            <Typography variant="h5" fontWeight={700} sx={{ color: '#111' }}>
+            <Typography variant="h5" fontWeight={700} sx={{ color: '#1B1B1B' }}>
                 Enter 6-Digit Code
             </Typography>
           </Box>
@@ -322,7 +322,7 @@ export default function OtpPage() {
                     "& .MuiOutlinedInput-root": {
                       bgcolor: "white",
                       borderRadius: "12px",
-                      "& fieldset": { borderColor: "#e5e7eb", borderWidth: "2px" },
+                      "& fieldset": { borderColor: "#DCC5A8", borderWidth: "2px" },
                       "&:hover fieldset": { borderColor: theme.primary },
                       "&.Mui-focused fieldset": { borderColor: theme.primary },
                     },
@@ -356,7 +356,7 @@ export default function OtpPage() {
           </Button>
 
           <Box sx={{ mt: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
-            <Typography variant="body2" color="#666">
+            <Typography variant="body2" color="#1B1B1B">
                 Didn't receive the code?
             </Typography>
             <Link 

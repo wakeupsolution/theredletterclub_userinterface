@@ -24,46 +24,46 @@ import { toast } from "react-toastify";
 // --- SEASONAL CONFIG ---
 const SEASON_CONFIG = {
   winter: {
-    name: "Winter Fest",
-    gradient: "bg-gradient-to-br from-blue-50 via-slate-50 to-indigo-50",
-    primary: "bg-indigo-600",
-    primaryText: "text-indigo-600",
-    accent: "bg-indigo-100",
-    accentText: "text-indigo-700",
-    cardBg: "bg-white/90 border-indigo-100",
+    
+    gradient: "bg-gradient-to-br from-[#840117] via-[#F4E0C7] to-[#5F0010]",
+    primary: "bg-[#840117]",
+    primaryText: "text-[#1B1B1B]",
+    accent: "bg-[#840117]",
+    accentText: "text-[#1B1B1B]",
+    cardBg: "bg-[#FFF5EA] border-[#DCC5A8]",
     icon: Snowflake,
     bannerTone: "brightness-105 saturate-50",
   },
   summer: {
-    name: "Summer Chill",
-    gradient: "bg-gradient-to-br from-orange-50 via-yellow-50 to-amber-50",
-    primary: "bg-orange-500",
-    primaryText: "text-orange-600",
-    accent: "bg-orange-100",
-    accentText: "text-orange-700",
-    cardBg: "bg-white/90 border-orange-100",
+     
+    gradient: "bg-gradient-to-br from-[#840117] via-[#F4E0C7] to-[#5F0010]",
+    primary: "bg-[#840117]",
+    primaryText: "text-[#1B1B1B]",
+    accent: "bg-[#840117]",
+    accentText: "text-[#1B1B1B]",
+    cardBg: "bg-[#FFF5EA] border-[#DCC5A8]",
     icon: Sun,
     bannerTone: "saturate-150 contrast-110",
   },
   spring: {
-    name: "Spring Bloom",
-    gradient: "bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50",
-    primary: "bg-emerald-600",
-    primaryText: "text-emerald-600",
-    accent: "bg-emerald-100",
-    accentText: "text-emerald-700",
-    cardBg: "bg-white/90 border-emerald-100",
+     
+    gradient: "bg-gradient-to-br from-[#840117] via-[#F4E0C7] to-[#5F0010]",
+    primary: "bg-[#840117]",
+    primaryText: "text-[#1B1B1B]",
+    accent: "bg-[#840117]",
+    accentText: "text-[#1B1B1B]",
+    cardBg: "bg-[#FFF5EA] border-[#DCC5A8]",
     icon: Flower2,
     bannerTone: "contrast-105 brightness-110",
   },
   monsoon: {
-    name: "Monsoon",
-    gradient: "bg-gradient-to-br from-slate-200 via-gray-100 to-slate-300",
-    primary: "bg-teal-600",
-    primaryText: "text-teal-600",
-    accent: "bg-teal-100",
-    accentText: "text-teal-700",
-    cardBg: "bg-white/90 border-teal-100",
+     
+    gradient: "bg-gradient-to-br from-[#840117] via-[#F4E0C7] to-[#5F0010]",
+    primary: "bg-[#840117]",
+    primaryText: "text-[#1B1B1B]",
+    accent: "bg-[#840117]",
+    accentText: "text-[#1B1B1B]",
+    cardBg: "bg-[#FFF5EA] border-[#DCC5A8]",
     icon: CloudRain,
     bannerTone: "contrast-125 brightness-90 sepia-[.2]",
   },
@@ -279,19 +279,21 @@ const handleAddToCart = async (product_id) => {
   return (
     <div className={`min-h-screen transition-colors duration-500 ${theme.gradient}`}>
       {/* --- STICKY HEADER --- */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-100 shadow-sm">
+      <header className="sticky top-0 z-50 bg-[#FFF5EA] backdrop-blur-lg border-b border-[#DCC5A8] shadow-sm">
         <div className="max-w-7xl mx-auto px-4 h-16 md:h-20 flex items-center justify-between gap-3 md:gap-8">
           {/* 1. Logo Section */}
           <div
             className="hidden md:flex items-center gap-3 shrink-0 cursor-pointer"
             onClick={() => navigate("/")}
           >
-           
+            <div className={`p-2 rounded-xl ${theme.primary} text-[#FFFFFF] shadow-lg`}>
+              <Leaf size={20} fill="currentColor" className="opacity-90" />
+            </div>
             <div className="hidden sm:block">
-             <h1 className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
+             <h1 className="text-xl md:text-2xl font-black tracking-tighter text-[#840117] leading-none">
   The Red Letter Club
 </h1>
-              {/* <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mt-0.5">
+              {/* <p className="text-[10px] font-bold text-[#1B1B1B] uppercase tracking-[0.2em] mt-0.5">
                 Fresh & Organic
               </p> */}
             </div>
@@ -304,7 +306,7 @@ const handleAddToCart = async (product_id) => {
               type="text"
               placeholder="Search here..."
               className={`w-full pl-10 md:pl-12 pr-10 py-2.5 md:py-3 rounded-xl md:rounded-2xl border-none outline-none transition-all text-sm md:text-base
-                ${isFocused ? "bg-white ring-2 ring-emerald-100 shadow-md" : "bg-gray-100/80 hover:bg-gray-100"}
+                ${isFocused ? "bg-[#FFF5EA] ring-2 ring-[#DCC5A8] shadow-md" : "bg-[#F4E0C7] bg-[#5F0010]"}
               `}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -313,14 +315,14 @@ const handleAddToCart = async (product_id) => {
             />
 
             <Search
-              className={`absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 transition-colors ${isFocused ? "text-emerald-600" : "text-gray-400"
+              className={`absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 transition-colors ${isFocused ? "text-[#1B1B1B]" : "text-[#1B1B1B]"
                 }`}
             />
 
             {query && (
               <button
                 onClick={() => setQuery("")}
-                className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 text-[#1B1B1B] text-[#5F0010]"
               >
                 <X size={16} />
               </button>
@@ -331,12 +333,12 @@ const handleAddToCart = async (product_id) => {
           <div className="hidden md:block shrink-0">
             <button
               onClick={() => navigate("/cart")}
-              className="flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-[#F0FFF4] text-[#009661] border border-emerald-100 hover:bg-emerald-100 transition-all font-bold text-sm"
+              className="flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-[#F4E0C7] text-[#840117] border border-[#DCC5A8] hover:bg-[#5F0010] transition-all font-bold text-sm"
             >
               <div className="relative">
                 <ShoppingBasket size={20} />
                 {cartCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-emerald-600 text-white text-[10px] rounded-full w-5 h-5 flex items-center justify-center border-2 border-[#F0FFF4]">
+                  <span className="absolute -top-2 -right-2 bg-[#840117] text-[#FFFFFF] text-[10px] rounded-full w-5 h-5 flex items-center justify-center border-2 border-[#F4E0C7]">
                     {cartCount}
                   </span>
                 )}
@@ -353,8 +355,8 @@ const handleAddToCart = async (product_id) => {
           <div>
             {/* ✅ Search Loading */}
             {searchLoading && (
-              <div className="mb-4 text-sm font-bold text-gray-400 flex items-center gap-2">
-                <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
+              <div className="mb-4 text-sm font-bold text-[#1B1B1B] flex items-center gap-2">
+                <div className="w-4 h-4 border-2 border-[#DCC5A8] border-t-transparent rounded-full animate-spin" />
                 Searching...
               </div>
             )}
@@ -374,17 +376,17 @@ const handleAddToCart = async (product_id) => {
                   return (
                     <div
                       key={item.id}
-                      className={`bg-white p-3 md:p-4 rounded-2xl md:rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all group flex flex-row sm:flex-col gap-4 sm:gap-0  ${isstockchk ? "opacity-70" : "hover:shadow-lg"} `}
+                      className={`bg-[#FFF5EA] p-3 md:p-4 rounded-2xl md:rounded-3xl border border-[#DCC5A8] shadow-sm hover:shadow-xl transition-all group flex flex-row sm:flex-col gap-4 sm:gap-0  ${isstockchk ? "opacity-70" : "hover:shadow-lg"} `}
                     >
                       {/* Image */}
-                      <div className="h-28 md:h-36 bg-gray-50 rounded-lg mb-3 relative overflow-hidden">
+                      <div className="h-28 md:h-36 bg-[#FFF5EA] rounded-lg mb-3 relative overflow-hidden">
                         <img
                           src={item.image}
                           alt={item.name}
-                          className={`w-full h-full object-cover group-hover:scale-110 transition-transform duration-500  ${isstockchk ? "blur-sm grayscale" : "group-hover:scale-110"}`}
+                          className={`w-full h-full object-contain group-hover:scale-110 transition-transform duration-500  ${isstockchk ? "blur-sm grayscale" : "group-hover:scale-110"}`}
                         />
                         {isstockchk && (
-                          <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs font-bold">
+                          <span className="absolute inset-0 flex items-center justify-center bg-[#1B1B1B] text-[#FFFFFF] text-xs font-bold">
                             OUT OF STOCK
                           </span>
                         )}
@@ -393,20 +395,20 @@ const handleAddToCart = async (product_id) => {
                       {/* Content */}
                       <div className="flex flex-col justify-between flex-1 min-w-0 py-1 sm:py-0">
                         <div>
-                          <h3 className="font-bold text-gray-800 text-sm md:text-base mb-0.5 truncate leading-tight">
+                          <h3 className="font-bold text-[#1B1B1B] text-sm md:text-base mb-0.5 truncate leading-tight">
                             {item.name}
                           </h3>
-                          <p className="text-[10px] md:text-xs text-gray-400 mb-2 sm:mb-3 truncate">
+                          <p className="text-[10px] md:text-xs text-[#1B1B1B] mb-2 sm:mb-3 truncate">
                             {item.category}
                           </p>
                         </div>
 
                         <div className="flex justify-between items-center mt-auto">
-                          <span className="text-base md:text-lg font-black text-gray-900">
+                          <span className="text-base md:text-lg font-black text-[#1B1B1B]">
                             ₹{item.price}
                           </span>
                              {item.mrp > item.price && (
-              <span className="text-xs text-gray-400 line-through">
+              <span className="text-xs text-[#1B1B1B] line-through">
                 ₹{item.mrp}
               </span>
             )}
@@ -418,23 +420,23 @@ const handleAddToCart = async (product_id) => {
                                 onClick={() => handleAddToCart(item.id)}
                                 className={`px-4 md:px-5 py-1.5 md:py-2 rounded-lg md:rounded-xl text-[11px] md:text-xs font-bold transition-colors flex items-center justify-center gap-2
                                  ${loading || isstockchk
-                                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                                    : "bg-emerald-600 text-white hover:bg-emerald-700"
+                                    ? "bg-[#DCC5A8] text-[#1B1B1B] cursor-not-allowed"
+                                    : "bg-[#840117] text-[#FFFFFF] bg-[#5F0010]"
                                   }
                                `}
                               >
                                 {loading ? (
-                                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                  <div className="w-4 h-4 border-2 border-[#DCC5A8] border-t-transparent rounded-full animate-spin" />
                                 ) : (
                                   "ADD"
                                 )}
                               </button>
                             ) : (
-                              <div className="flex items-center gap-2 md:gap-3 bg-gray-100 rounded-lg md:rounded-xl px-1.5 md:px-2 py-1">
+                              <div className="flex items-center gap-2 md:gap-3 bg-[#F4E0C7] rounded-lg md:rounded-xl px-1.5 md:px-2 py-1">
                                 <button
                                   disabled={loading}
                                   onClick={() => handleRemoveFromCart(item.id)}
-                                  className={`w-6 h-6 md:w-7 md:h-7 bg-white rounded-md md:rounded-lg shadow-sm font-bold text-emerald-600 text-sm
+                                  className={`w-6 h-6 md:w-7 md:h-7 bg-[#FFF5EA] rounded-md md:rounded-lg shadow-sm font-bold text-[#1B1B1B] text-sm
                                      ${loading ? "opacity-60 cursor-not-allowed" : ""}
                                    `}
                                 >
@@ -448,7 +450,7 @@ const handleAddToCart = async (product_id) => {
                                 <button
                                   disabled={loading || isstockchk}
                                   onClick={() => handleAddToCart(item.id)}
-                                  className={`w-6 h-6 md:w-7 md:h-7 bg-white rounded-md md:rounded-lg shadow-sm font-bold text-emerald-600 text-sm
+                                  className={`w-6 h-6 md:w-7 md:h-7 bg-[#FFF5EA] rounded-md md:rounded-lg shadow-sm font-bold text-[#1B1B1B] text-sm
                                      ${loading || isstockchk
                                       ? "opacity-60 cursor-not-allowed"
                                       : ""
@@ -468,16 +470,16 @@ const handleAddToCart = async (product_id) => {
 
               </div>
             ) : (
-              <div className="text-center py-20 bg-white rounded-3xl border border-dashed border-gray-200">
-                <SeasonIcon size={64} className="mx-auto mb-4 text-gray-200" />
-                <p className="text-gray-400 font-medium">
+              <div className="text-center py-20 bg-[#FFF5EA] rounded-3xl border border-dashed border-[#DCC5A8]">
+                <SeasonIcon size={64} className="mx-auto mb-4 text-[#1B1B1B]" />
+                <p className="text-[#1B1B1B] font-medium">
                   No results found for "{query}"
                 </p>
               </div>
             )}
           </div>
         ) : (
-          <div className="text-center text-gray-400 py-20">
+          <div className="text-center text-[#1B1B1B] py-20">
             Start typing to search products...
           </div>
         )}
@@ -488,13 +490,13 @@ const handleAddToCart = async (product_id) => {
         <div className="fixed bottom-6 left-4 right-4 z-50 md:hidden">
           <button
             onClick={() => navigate("/cart")}
-            className="w-full bg-gray-900 text-white p-4 rounded-2xl shadow-2xl flex items-center justify-between"
+            className="w-full bg-[#1B1B1B] text-[#FFFFFF] p-4 rounded-2xl shadow-2xl flex items-center justify-between"
           >
             <div className="flex items-center gap-3">
-              <ShoppingBasket className="text-emerald-400" />
+              <ShoppingBasket className="text-[#1B1B1B]" />
               <span className="font-bold">{cartCount} Items</span>
             </div>
-            <span className="bg-emerald-600 px-4 py-1.5 rounded-xl text-sm font-bold uppercase tracking-wider">
+            <span className="bg-[#840117] px-4 py-1.5 rounded-xl text-sm font-bold uppercase tracking-wider">
               View Cart
             </span>
           </button>

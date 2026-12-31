@@ -16,6 +16,8 @@ body,
 /* Disable text copy by default */
 body {
   @apply overflow-x-hidden;
+  background-color: #F4E0C7;
+  color: #1B1B1B;
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
    -webkit-user-select: none;
