@@ -286,9 +286,7 @@ const handleAddToCart = async (product_id) => {
             className="hidden md:flex items-center gap-3 shrink-0 cursor-pointer"
             onClick={() => navigate("/")}
           >
-            <div className={`p-2 rounded-xl ${theme.primary} text-white shadow-lg`}>
-              <Leaf size={20} fill="currentColor" className="opacity-90" />
-            </div>
+           
             <div className="hidden sm:block">
              <h1 className="text-xl md:text-2xl font-black tracking-tighter text-[#6E1423] leading-none">
   The Red Letter Club

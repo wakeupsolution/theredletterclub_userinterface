@@ -152,18 +152,20 @@ const instructionOptions = [
 ];
 
 const paymentOptions = [
-  {
-    id: "upi",
-    name: "UPI",
-    desc: "Google Pay, PhonePe, Paytm",
-    icon: Smartphone,
+
+    {
+  id: "upi",
+  name: "UPI / Cards",
+  desc: "Google Pay, PhonePe, Paytm, Credit & Debit Cards",
+  icon: CreditCard,
+
   },
-  {
-    id: "cod",
-    name: "Pay on delivery",
-    desc: "Cash or UPI upon delivery",
-    icon: Wallet,
-  },
+  // {
+  //   id: "cod",
+  //   name: "Pay on delivery",
+  //   desc: "Cash or UPI upon delivery",
+  //   icon: Wallet,
+  // },
 ];
 
 // ------------------------------------------------
@@ -413,57 +415,54 @@ const cartpage = () => {
   // -------------------------------
   // UPDATE QTY
   // -------------------------------
- const updateQty = async (cart_id, qty) => {
-  if (itemLoadingId !== null) return;
+  const updateQty = async (cart_id, qty) => {
+    if (itemLoadingId !== null) return;
 
-  try {
-    setItemLoadingId(cart_id);
+    try {
+      setItemLoadingId(cart_id);
 
-    if (qty <= 0) {
-      await removeCartItemAPI(cart_id);
-    } else {
-      // Get latest cart data
-      const response = await getCartAPI();
-      const latestCart = response.data.cart || [];
+      if (qty <= 0) {
+        await removeCartItemAPI(cart_id);
+      } else {
+        // Get latest cart data
+        const response = await getCartAPI();
+        const latestCart = response.data.cart || [];
 
-      const cartItem = latestCart.find(
-        (item) => Number(item.cart_id) === Number(cart_id)
-      );
-
-      if (!cartItem) {
-        toast.error("Product not found");
-        return;
-      }
-
-      const currentStock = Number(cartItem.current_stock) || 0;
-      
-      const existingQty = Number(cartItem.quantity) || 0;
-
-      // Check stock only when increasing quantity
-      if (qty > existingQty && qty > currentStock) {
-        toast.error(
-          currentStock <= 0
-            ? "Product is out of stock1"
-            : `Only ${currentStock} items available in stock`
+        const cartItem = latestCart.find(
+          (item) => Number(item.cart_id) === Number(cart_id),
         );
-        return;
+
+        if (!cartItem) {
+          toast.error("Product not found");
+          return;
+        }
+
+        const currentStock = Number(cartItem.current_stock) || 0;
+
+        const existingQty = Number(cartItem.quantity) || 0;
+
+        // Check stock only when increasing quantity
+        if (qty > existingQty && qty > currentStock) {
+          toast.error(
+            currentStock <= 0
+              ? "Product is out of stock1"
+              : `Only ${currentStock} items available in stock`,
+          );
+          return;
+        }
+
+        await updateCartQtyAPI(cart_id, qty);
       }
 
-      await updateCartQtyAPI(cart_id, qty);
+      await Promise.all([loadCart(), loadBill()]);
+    } catch (err) {
+      console.error("Error updating quantity:", err);
+
+      toast.error(err.response?.data?.message || "Unable to update quantity");
+    } finally {
+      setItemLoadingId(null);
     }
-
-    await Promise.all([loadCart(), loadBill()]);
-
-  } catch (err) {
-    console.error("Error updating quantity:", err);
-
-    toast.error(
-      err.response?.data?.message || "Unable to update quantity"
-    );
-  } finally {
-    setItemLoadingId(null);
-  }
-};
+  };
 
   const handleDeleteItem = async (cart_id) => {
     if (itemLoadingId === cart_id) return;
@@ -561,57 +560,52 @@ const cartpage = () => {
 
   const MIN_ORDER_VALUE = bill?.minimum_order || 200;
   const amountNeeded = bill?.remaining_amount || 0;
- const canPlaceOrder =
-  amountNeeded === 0 &&
-  cart?.length > 0 &&
-  itemTotal > 0;
+  const canPlaceOrder = amountNeeded === 0 && cart?.length > 0 && itemTotal > 0;
 
   const { resetCart } = useCart();
- const placeOrder = async () => {
-  // ✅ prevent multiple clicks
-  if (orderLoading) return;
+  const placeOrder = async () => {
+    // ✅ prevent multiple clicks
+    if (orderLoading) return;
 
-  // ✅ Block empty cart order
-  if (!cart || cart.length === 0) {
-    toast.error("Your cart is empty. Add items to place order.");
-    return;
-  }
-
-  if (itemTotal <= 0) {
-    toast.error("Your cart total is invalid.");
-    return;
-  }
-
-  if (!canPlaceOrder) return;
-
-  if (!selectedAddress) {
-    toast.error("Please add or select a delivery address");
-    setShowAddressModal(true);
-    return;
-  }
-
-  if (!selectedPayment) {
-    toast.error("Select payment method");
-    return;
-  }
-
-  try {
-    setOrderLoading(true);   // ✅ LOCK
-
-    if (selectedPayment.id === "cod") {
-      await submitFinalOrder("COD", "Pending", null);
+    // ✅ Block empty cart order
+    if (!cart || cart.length === 0) {
+      toast.error("Your cart is empty. Add items to place order.");
       return;
     }
 
-    await startRazorpayPayment();
-  } catch (e) {
-    console.log(e);
-  } finally {
-    setOrderLoading(false); // ✅ UNLOCK
-  }
-};
+    if (itemTotal <= 0) {
+      toast.error("Your cart total is invalid.");
+      return;
+    }
 
+    if (!canPlaceOrder) return;
 
+    if (!selectedAddress) {
+      toast.error("Please add or select a delivery address");
+      setShowAddressModal(true);
+      return;
+    }
+
+    if (!selectedPayment) {
+      toast.error("Select payment method");
+      return;
+    }
+
+    try {
+      setOrderLoading(true); // ✅ LOCK
+
+      if (selectedPayment.id === "cod") {
+        await submitFinalOrder("COD", "Pending", null);
+        return;
+      }
+
+      await startRazorpayPayment();
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setOrderLoading(false); // ✅ UNLOCK
+    }
+  };
 
   const startRazorpayPayment = async () => {
     try {
@@ -633,11 +627,12 @@ const cartpage = () => {
 
         method: {
           upi: true,
+          card: true,
         },
 
         upi: isMobile
-    ? { flow: "intent" } // ✅ Mobile → open apps
-    : { flow: "collect" },
+          ? { flow: "intent" } // ✅ Mobile → open apps
+          : { flow: "collect" },
 
         config: {
           display: {
@@ -647,13 +642,22 @@ const cartpage = () => {
                 instruments: [
                   {
                     method: "upi",
-                    flows: ["intent","collect", "qr"],
+                    flows: ["intent", "collect", "qr"],
                     apps: ["google_pay", "phonepe", "paytm", "bhim"], // ✅ add apps
                   },
                 ],
               },
+              card: {
+                name: "Pay using card",
+                instruments: [
+                  {
+                    method: "card",
+                  },
+                ],
+              },
             },
-            sequence: ["block.upi"],
+
+            sequence: ["block.upi", "block.card"],
             preferences: {
               show_default_blocks: false,
             },
@@ -721,7 +725,7 @@ const cartpage = () => {
     }
 
     const { start: delivery_start, end: delivery_end } = deliveryTimes;
-console.log("FULL CART DATA:", cart);
+    console.log("FULL CART DATA:", cart);
     try {
       const payload = {
         address_delivery: selectedAddress.full_address,
@@ -1256,19 +1260,22 @@ console.log("FULL CART DATA:", cart);
                 )}
               </div>
 
-             <button
-  onClick={placeOrder}
-  disabled={!canPlaceOrder || orderLoading}
-  className={`w-full py-4 rounded-xl font-bold text-lg shadow-lg flex items-center justify-center gap-2 transition-all
+              <button
+                onClick={placeOrder}
+                disabled={!canPlaceOrder || orderLoading}
+                className={`w-full py-4 rounded-xl font-bold text-lg shadow-lg flex items-center justify-center gap-2 transition-all
     ${
       canPlaceOrder && !orderLoading
         ? `${theme.primary} text-white hover:brightness-110 active:scale-95`
         : "bg-slate-300 text-slate-500 cursor-not-allowed"
     }`}
->
-  {orderLoading ? "Placing Order..." : canPlaceOrder ? "Place Order" : `Add ₹${amountNeeded} more`}
-</button>
-
+              >
+                {orderLoading
+                  ? "Placing Order..."
+                  : canPlaceOrder
+                  ? "Place Order"
+                  : `Add ₹${amountNeeded} more`}
+              </button>
             </div>
           </div>
         </div>
@@ -1306,7 +1313,7 @@ console.log("FULL CART DATA:", cart);
 
           <button
             onClick={placeOrder}
-            disabled={!canPlaceOrder  || orderLoading } 
+            disabled={!canPlaceOrder || orderLoading}
             className={`flex-1 rounded-xl py-3 px-4 flex justify-between items-center shadow-lg transition-transform ${
               canPlaceOrder
                 ? `${theme.primary} text-white active:scale-95`
@@ -1701,7 +1708,7 @@ console.log("FULL CART DATA:", cart);
               >
                 <PlusCircle className={`w-5 h-5 ${theme.primaryText}`} />
                 <span className={`font-bold ${theme.primaryText}`}>
-                  Edit  Address
+                  Edit Address
                 </span>
               </button>
 

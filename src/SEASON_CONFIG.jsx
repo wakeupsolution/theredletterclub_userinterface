@@ -29,7 +29,7 @@ const SEASON_CONFIG = {
     name: "Summer Chill",
     // Warm, golden glow
     gradient: "bg-orange-50/30",
-    primary: "bg-orange-500",
+    primary: "bg-red-500",
     primaryText: "text-orange-600",
     accent: "bg-orange-50",
     accentText: "text-orange-700",
